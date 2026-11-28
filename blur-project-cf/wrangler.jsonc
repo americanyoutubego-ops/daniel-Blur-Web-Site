@@ -1,10 +1,11 @@
 {
   "name": "daniel-blur-web-site",
+  "main": "worker.js",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  },
-  "pages_build_output_dir": "./public"
+  }
 }
