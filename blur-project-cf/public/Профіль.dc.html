@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- bp-meta -->
+<title>Мій акаунт — Blur Project®</title>
+<meta name="description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#012D6A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blur Project®">
+<meta property="og:title" content="Мій акаунт — Blur Project®">
+<meta property="og:description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<meta property="og:image" content="https://blurproject-ua.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /bp-meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..800;1,400..700&family=Archivo+Expanded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@keyframes bp-kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes bp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bp-scroll{to{transform:translateX(-50%)}}
+@keyframes bp-shimmer{to{transform:translateX(100%)}}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:#012D6A;color:#fff}
+</style>
+</helmet>
+
+<div style="background:{{ theme.bg }};color:{{ theme.fg }};font-family:'Archivo',system-ui,sans-serif;line-height:1.5;overflow-x:hidden;transition:background-color .5s ease,color .5s ease;min-height:100vh">
+
+  <!-- announce bar -->
+  <div style="background:{{ theme.invBg }};color:{{ theme.invFg }};height:36px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:60;transition:background-color .5s ease,color .5s ease">
+    <div style="position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;width:max-content;animation:bp-scroll 38s linear infinite;white-space:nowrap">
+      <sc-for list="{{ marqueeStrip }}" as="m" hint-placeholder-count="8">
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center">{{ m.text }}<span style="opacity:.45;padding:0 22px">•</span></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,4vw,52px);height:62px;background:{{ theme.hdrBg }};border-bottom:1px solid {{ theme.hdrLine }};transition:background-color .4s ease,border-color .4s ease,color .5s ease">
+
+    <div style="display:flex;align-items:center;gap:32px;min-width:0">
+      <a href="Blur Project.dc.html" style="height:20px;flex:none" aria-label="Blur Project">
+        <img src="{{ logo.header }}" alt="Blur Project" style="height:100%;width:auto;display:block">
+      </a>
+      <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+        <span style="position:relative" onMouseEnter="{{ openMega }}" onMouseLeave="{{ closeMega }}">
+          <a href="Blur Project.dc.html#shop" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0;display:inline-block;opacity:{{ megaOpen }}">{{ t.navShop }}</a>
+          <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:100%;left:0;background:{{ theme.bg }};border:1px solid {{ theme.line }};min-width:240px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;z-index:5;box-shadow:0 12px 24px rgba(1,45,106,.12)">
+              <h5 style="grid-column:1/-1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:{{ theme.muted }};margin:4px 0;font-weight:700">{{ t.megaCategories }}</h5>
+              <a href="Каталог.dc.html" style="font-size:13px;padding:5px 0">Tennis Tee</a>
+              <a href="Каталог.dc.html" style="font-size:13px;padding:5px 0">Accessories</a>
+              <h5 style="grid-column:1/-1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:{{ theme.muted }};margin:4px 0;font-weight:700">{{ t.megaByColor }}</h5>
+              <a href="Каталог.dc.html" style="font-size:13px;padding:5px 0">Navy</a>
+              <a href="Каталог.dc.html" style="font-size:13px;padding:5px 0">White</a>
+              <a href="Каталог.dc.html" style="font-size:13px;padding:5px 0">Black</a>
+            </div>
+          </sc-if>
+        </span>
+        <a href="Каталог.dc.html" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0;display:inline-block" style-hover="opacity:.55">{{ t.navCatalog }}</a>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMobile }}" style="display:flex;flex-direction:column;gap:5px;width:24px;background:none;border:none;padding:0;cursor:pointer">
+        <span style="height:1.5px;background:{{ theme.fg }}"></span><span style="height:1.5px;background:{{ theme.fg }}"></span><span style="height:1.5px;background:{{ theme.fg }}"></span>
+      </button>
+    </sc-if>
+
+    <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;gap:32px;align-items:center;margin-left:auto">
+        <a href="Blur Project.dc.html#accessories" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0" style-hover="opacity:.55">{{ t.navAccessories }}</a>
+        <a href="Blur Project.dc.html#about" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0" style-hover="opacity:.55">{{ t.navBrand }}</a>
+      </nav>
+    </sc-if>
+
+    <div style="display:flex;gap:20px;align-items:center;flex:none">
+      <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+        <div style="display:inline-flex;border:1px solid {{ theme.line }};border-radius:999px;padding:2px;position:relative;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">
+          <span style="position:absolute;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:999px;background:{{ theme.fg }};z-index:1;transition:transform .45s ease,background-color .5s ease;transform:{{ langThumb }}"></span>
+          <button onClick="{{ setLangUk }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.uk }};background:none;border:none;cursor:pointer;font:inherit">УКР</button>
+          <button onClick="{{ setLangEn }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.en }};background:none;border:none;cursor:pointer;font:inherit">ENG</button>
+        </div>
+        <button onClick="{{ openSearch }}" style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:none;border:none;color:inherit;cursor:pointer" style-hover="opacity:.55">{{ t.search }}</button>
+        <a href="Профіль.dc.html" aria-label="Account" style="display:flex;align-items:center;justify-content:center;color:{{ theme.fg }}" style-hover="opacity:.55">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c1.4-3.6 4.4-5.4 7.5-5.4S18.1 16.4 19.5 20"></path></svg>
+        </a>
+        <button aria-label="Wishlist" onClick="{{ openCart }}" style="display:flex;align-items:center;gap:5px;background:none;border:none;color:inherit;cursor:pointer;padding:0" style-hover="opacity:.55">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="{{ wishFillHeader }}" stroke="currentColor" stroke-width="1.6"><path d="M12 21C11.9 21 4.5 14.3 4.5 9.2 4.5 6.6 6.4 4.8 8.8 4.8 10.4 4.8 11.6 5.7 12 6.3 12.4 5.7 13.6 4.8 15.2 4.8 17.6 4.8 19.5 6.6 19.5 9.2 19.5 14.3 12.1 21 12 21Z"></path></svg>
+        </button>
+      </sc-if>
+      <button onClick="{{ openCart }}" aria-label="Cart" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:inherit;cursor:pointer;padding:0" style-hover="opacity:.55">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+        <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="min-width:17px;height:17px;border-radius:50%;background:{{ theme.fg }};color:{{ theme.bg }};font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ cartCount }}</span></sc-if>
+      </button>
+    </div>
+  </header>
+
+  <!-- account -->
+  <section style="padding:clamp(36px,5vw,72px) clamp(16px,4vw,52px) clamp(56px,7vw,96px);min-height:68vh">
+
+    <!-- AUTH: register / login -->
+    <sc-if value="{{ showAuth }}" hint-placeholder-val="{{ true }}">
+      <div style="max-width:460px;margin:0 auto">
+        <div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:{{ theme.muted }};margin-bottom:12px;text-align:center">Blur Project®</div>
+        <h1 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.98;font-size:clamp(28px,4.6vw,44px);margin:0;text-align:center">{{ t.authTitle }}</h1>
+        <p style="text-align:center;color:{{ theme.muted }};font-size:13.5px;margin:12px auto 26px;max-width:40ch;text-wrap:pretty">{{ t.authSubtitle }}</p>
+
+        <sc-if value="{{ authError }}" hint-placeholder-val="{{ false }}">
+          <div style="background:rgba(176,20,42,.07);border:1px solid rgba(176,20,42,.32);color:#a3122b;font-size:12.5px;padding:11px 14px;margin-bottom:18px">{{ authError }}</div>
+        </sc-if>
+
+        <form onSubmit="{{ submitAuth }}">
+          <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+              <div>
+                <label style="display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};margin-bottom:7px">{{ t.fieldFirst }}</label>
+                <input value="{{ formFirst }}" onChange="{{ onFirst }}" autoComplete="given-name" style="width:100%;box-sizing:border-box;background:{{ theme.field }};border:1px solid {{ theme.line }};color:{{ theme.fg }};padding:12px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s ease" style-focus="border-color:{{ theme.fg }}">
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};margin-bottom:7px">{{ t.fieldLast }}</label>
+                <input value="{{ formLast }}" onChange="{{ onLast }}" autoComplete="family-name" style="width:100%;box-sizing:border-box;background:{{ theme.field }};border:1px solid {{ theme.line }};color:{{ theme.fg }};padding:12px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s ease" style-focus="border-color:{{ theme.fg }}">
+              </div>
+            </div>
+          </sc-if>
+          <div style="margin-bottom:16px">
+            <label style="display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};margin-bottom:7px">{{ t.fieldEmail }}</label>
+            <input type="email" value="{{ formEmail }}" onChange="{{ onEmail }}" autoComplete="email" placeholder="user@gmail.com" style="width:100%;box-sizing:border-box;background:{{ theme.field }};border:1px solid {{ theme.line }};color:{{ theme.fg }};padding:12px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s ease" style-focus="border-color:{{ theme.fg }}">
+          </div>
+          <div style="margin-bottom:16px">
+            <label style="display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};margin-bottom:7px">{{ t.fieldPassword }}</label>
+            <input type="password" value="{{ formPassword }}" onChange="{{ onPassword }}" style="width:100%;box-sizing:border-box;background:{{ theme.field }};border:1px solid {{ theme.line }};color:{{ theme.fg }};padding:12px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s ease" style-focus="border-color:{{ theme.fg }}">
+          </div>
+          <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-bottom:16px">
+              <label style="display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};margin-bottom:7px">{{ t.fieldConfirm }}</label>
+              <input type="password" value="{{ formConfirm }}" onChange="{{ onConfirm }}" style="width:100%;box-sizing:border-box;background:{{ theme.field }};border:1px solid {{ theme.line }};color:{{ theme.fg }};padding:12px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s ease" style-focus="border-color:{{ theme.fg }}">
+            </div>
+          </sc-if>
+          <button type="submit" style="width:100%;justify-content:center;background:{{ theme.fg }};color:{{ theme.bg }};border:1.5px solid {{ theme.fg }};padding:15px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:6px" style-hover="background:transparent;color:{{ theme.fg }}">{{ t.authBtn }}</button>
+        </form>
+
+        <div style="display:flex;justify-content:center;gap:8px;align-items:center;margin-top:22px;font-size:13px;flex-wrap:wrap">
+          <span style="color:{{ theme.muted }}">{{ t.authSwitchPrompt }}</span>
+          <button onClick="{{ toggleAuthMode }}" style="background:none;border:none;color:{{ theme.fg }};font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0">{{ t.authSwitchAction }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- DASHBOARD -->
+    <sc-if value="{{ showDashboard }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1080px;margin:0 auto">
+        <div style="text-align:center;margin-bottom:clamp(24px,3vw,40px)">
+          <div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:{{ theme.muted }};margin-bottom:10px">{{ t.accountEyebrow }}</div>
+          <h1 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.98;font-size:clamp(28px,4.6vw,48px);margin:0">{{ greeting }}</h1>
+        </div>
+
+        <div style="display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,4vw,52px);flex-wrap:wrap;border-bottom:1px solid {{ theme.line }}">
+          <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+            <button onClick="{{ tab.onClick }}" style="background:none;border:none;padding:0 0 14px;font-size:12.5px;letter-spacing:.06em;font-weight:{{ tab.weight }};color:{{ tab.color }};cursor:pointer;border-bottom:2px solid {{ tab.bar }};margin-bottom:-1px;white-space:nowrap">{{ tab.label }}</button>
+          </sc-for>
+          <button onClick="{{ logout }}" style="background:none;border:none;padding:0 0 14px;font-size:12.5px;letter-spacing:.06em;font-weight:400;color:{{ theme.muted }};cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap" style-hover="color:{{ theme.fg }}">{{ t.accLogOut }}</button>
+        </div>
+
+        <div style="min-height:360px;padding-top:clamp(36px,5vw,60px)">
+
+          <sc-if value="{{ isWishlist }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="font-size:13px;color:{{ theme.muted }};margin-bottom:26px">{{ t.accMyWishlist }} <sup style="font-size:.72em;font-weight:700">({{ wishCount }})</sup></div>
+              <sc-if value="{{ hasWish }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:clamp(12px,1.6vw,24px)">
+                  <sc-for list="{{ wishProducts }}" as="w" hint-placeholder-count="2">
+                    <article style="position:relative">
+                      <a href="{{ w.href }}" style="display:block;color:inherit">
+                        <div style="position:relative;aspect-ratio:4/5;background:{{ theme.bg }};overflow:hidden">
+                          <sc-if value="{{ w.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ w.main }}" alt="{{ w.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7%;filter:drop-shadow(0 0 1px rgba(0,0,0,.34)) drop-shadow(0 6px 14px rgba(1,20,50,.12))"></sc-if>
+                          <sc-if value="{{ w.noImg }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed {{ theme.line }};font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};text-align:center;padding:16px">{{ w.name }}</div></sc-if>
+                        </div>
+                      </a>
+                      <button onClick="{{ w.remove }}" aria-label="Remove" style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:{{ theme.bg }};border:1px solid {{ theme.line }};cursor:pointer;display:flex;align-items:center;justify-content:center;color:{{ theme.fg }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M12 21C11.9 21 4.5 14.3 4.5 9.2 4.5 6.6 6.4 4.8 8.8 4.8 10.4 4.8 11.6 5.7 12 6.3 12.4 5.7 13.6 4.8 15.2 4.8 17.6 4.8 19.5 6.6 19.5 9.2 19.5 14.3 12.1 21 12 21Z"></path></svg></button>
+                      <div style="font-weight:600;font-size:13.5px;margin-top:11px">{{ w.name }}</div>
+                      <div style="font-size:13.5px;margin-top:3px">{{ w.priceFmt }}</div>
+                    </article>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noWish }}" hint-placeholder-val="{{ true }}">
+                <div style="text-align:center;max-width:540px;margin:clamp(28px,5vw,56px) auto 0">
+                  <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(24px,3.4vw,36px);margin:0 0 14px">{{ t.wishEmptyTitle }}</h2>
+                  <p style="color:{{ theme.muted }};font-size:14px;margin:0 auto;white-space:pre-line;max-width:46ch;text-wrap:pretty">{{ t.wishEmptyDesc }}</p>
+                  <div style="display:flex;gap:clamp(22px,4vw,44px);justify-content:center;margin-top:30px;flex-wrap:wrap">
+                    <a href="Каталог.dc.html" style="font-size:12.5px;font-weight:700;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px" style-hover="opacity:.6">{{ t.menNew }}</a>
+                    <a href="Каталог.dc.html" style="font-size:12.5px;font-weight:700;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px" style-hover="opacity:.6">{{ t.womenNew }}</a>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ noOrders }}" hint-placeholder-val="{{ true }}">
+              <div style="text-align:center;max-width:540px;margin:clamp(20px,4vw,48px) auto 0">
+                <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(24px,3.4vw,36px);margin:0 0 14px">{{ t.ordersEmptyTitle }}</h2>
+                <p style="color:{{ theme.muted }};font-size:14px;margin:0 auto;max-width:46ch;text-wrap:pretty">{{ t.ordersEmptyDesc }}</p>
+                <a href="Каталог.dc.html" style="display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:1.5px solid {{ theme.fg }};color:{{ theme.fg }};margin-top:26px" style-hover="background:{{ theme.fg }};color:{{ theme.bg }}">{{ t.startShopping }}</a>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasOrders }}" hint-placeholder-val="{{ false }}">
+              <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+                <sc-for list="{{ orders }}" as="o" hint-placeholder-count="2">
+                  <div style="border:1px solid {{ theme.line }};border-radius:14px;padding:clamp(16px,2vw,24px);background:{{ theme.field }}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid {{ theme.line }};padding-bottom:14px;margin-bottom:14px">
+                      <div>
+                        <div style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em">{{ o.orderNo }}</div>
+                        <div style="font-size:12px;color:{{ theme.muted }};margin-top:4px">{{ o.dateFmt }} · {{ o.itemCountLabel }}</div>
+                      </div>
+                      <div style="text-align:right">
+                        <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ o.statusColor }};border:1px solid {{ theme.line }};padding:4px 9px;border-radius:999px">{{ o.statusLabel }}</span>
+                        <div style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;font-size:16px;margin-top:8px">{{ o.totalFmt }}</div>
+                      </div>
+                    </div>
+                    <sc-if value="{{ o.hasTtn }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:{{ theme.bg }};border:1px solid {{ theme.line }};border-radius:9px;padding:10px 13px;margin-bottom:14px">
+                        <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }}">{{ o.ttnLabel }}</span>
+                        <span style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em">{{ o.ttn }}</span>
+                      </div>
+                    </sc-if>
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                      <sc-for list="{{ o.items }}" as="it" hint-placeholder-count="1">
+                        <div style="display:flex;gap:12px;align-items:center">
+                          <div style="width:46px;height:58px;flex:none;background:{{ theme.bg }};border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="{{ it.img }}" alt="{{ it.name }}" style="width:100%;height:100%;object-fit:contain;padding:6%"></div>
+                          <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">{{ it.name }}</div><div style="font-size:11.5px;color:{{ theme.muted }};margin-top:2px">{{ it.size }} · ×{{ it.qty }}</div></div>
+                          <div style="font-weight:700;font-size:13px;white-space:nowrap">{{ it.lineTotal }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ isReturns }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ noOrders }}" hint-placeholder-val="{{ true }}">
+              <div style="text-align:center;max-width:600px;margin:clamp(20px,4vw,48px) auto 0">
+                <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(24px,3.4vw,36px);margin:0 0 14px">{{ t.returnsEmptyTitle }}</h2>
+                <p style="color:{{ theme.muted }};font-size:14px;margin:0 auto 26px;max-width:52ch;text-wrap:pretty">{{ t.returnsEmptyDesc }}</p>
+                <a href="Інформація.dc.html#returns" style="font-size:12.5px;font-weight:700;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px" style-hover="opacity:.6">{{ t.returnsPolicy }}</a>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasOrders }}" hint-placeholder-val="{{ false }}">
+              <div style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+                <p style="font-size:13px;color:{{ theme.muted }};text-align:center;margin:0 0 8px;text-wrap:pretty">{{ returnsIntro }}</p>
+                <sc-for list="{{ returnItems }}" as="r" hint-placeholder-count="2">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid {{ theme.line }};border-radius:12px;padding:16px 18px">
+                    <div>
+                      <div style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em">{{ r.orderNo }}</div>
+                      <div style="font-size:12px;color:{{ theme.muted }};margin-top:3px">{{ r.dateFmt }} · {{ r.totalFmt }}</div>
+                    </div>
+                    <button onClick="{{ r.onRequest }}" disabled="{{ r.requested }}" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:10px 16px;border-radius:8px;border:1.5px solid {{ r.btnBorder }};background:{{ r.btnBg }};color:{{ r.btnColor }};cursor:{{ r.btnCursor }}">{{ r.actionLabel }}</button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+
+        </div>
+      </div>
+    </sc-if>
+
+  </section>
+
+  <!-- members band (inverse) -->
+  <div ref="{{ pinWrapRef }}" style="position:relative;height:160vh;z-index:0" id="about">
+    <section ref="{{ pinInnerRef }}" style="position:absolute;top:0;left:0;right:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:{{ theme.invBg }};color:{{ theme.invFg }};transition:background-color .5s ease;padding:clamp(16px,4vw,52px);overflow:hidden;will-change:transform">
+      <div style="max-width:1600px;margin:0 auto">
+        <span style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;opacity:.7">BP Members</span>
+        <h3 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(24px,4vw,50px);margin:14px 0 14px">{{ t.joinClub }}</h3>
+        <p style="opacity:.85;margin:0 auto 24px;font-size:14px;max-width:52ch">{{ t.joinDesc }}</p>
+        <a style="display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:1.5px solid currentColor;opacity:.4;pointer-events:none;margin-top:8px">{{ t.joinBtn }}</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- footer -->
+  <footer style="position:relative;z-index:1;margin-top:-60vh;background:{{ theme.bg }};transition:background-color .5s ease;border-radius:28px 28px 0 0;box-shadow:0 -24px 60px rgba(1,10,30,.18);padding:clamp(48px,6vw,72px) clamp(16px,4vw,52px) 0">
+    <div style="max-width:1600px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px">
+      <div style="grid-column:span 2">
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">{{ t.stayInLoop }}</h4>
+        <a href="https://t.me/blurproject_bot?start=subscribe" target="_blank" rel="noopener" style="display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:13px 22px;background:{{ theme.fg }};color:{{ theme.bg }};font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-decoration:none;max-width:340px;box-sizing:border-box" style-hover="opacity:.85"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4Z"/></svg>{{ t.tgSubscribe }}</a>
+        <div style="font-size:12px;color:{{ theme.muted }};margin-top:10px;max-width:340px">{{ t.tgSubscribeNote }}</div>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">Brand</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#members" style="font-size:13px" style-hover="opacity:.6">BP Members</a></li>
+          <li><a href="Інформація.dc.html#members" style="font-size:13px" style-hover="opacity:.6">Blur News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">Support</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#returns" style="font-size:13px" style-hover="opacity:.6">{{ t.returns }}</a></li>
+          <li><a href="Інформація.dc.html#ordertracking" style="font-size:13px" style-hover="opacity:.6">{{ t.orderTracking }}</a></li>
+          <li><a href="Інформація.dc.html#faq" style="font-size:13px" style-hover="opacity:.6">FAQ</a></li>
+          <li><a href="Інформація.dc.html#contact" style="font-size:13px" style-hover="opacity:.6">{{ t.contact }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">{{ t.boringStuff }}</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#legal" style="font-size:13px" style-hover="opacity:.6">{{ t.legalNotice }}</a></li>
+          <li><a href="Інформація.dc.html#privacy" style="font-size:13px" style-hover="opacity:.6">{{ t.privacyPolicy }}</a></li>
+          <li><a href="Інформація.dc.html#terms" style="font-size:13px" style-hover="opacity:.6">{{ t.terms }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="max-width:1600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:34px 0;margin-top:20px">
+      <div style="display:flex;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap">
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700">{{ t.countryLang }}</span>
+        <span>UA</span><span style="opacity:.4">|</span><span>₴ UAH</span><span style="opacity:.4">|</span>
+        <button onClick="{{ toggleLang }}" style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;border:1px solid {{ theme.line }};padding:6px 12px;border-radius:999px;background:none;color:inherit;cursor:pointer">{{ t.langLabel }} ▾</button>
+      </div>
+      <div style="display:flex;gap:12px">
+        <a href="#" aria-label="Instagram" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2m0 1.98c-3.14 0-3.51.01-4.75.07-.9.04-1.38.19-1.7.32-.43.16-.73.36-1.05.68-.32.32-.52.62-.68 1.05-.13.32-.28.8-.32 1.7-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.04.9.19 1.38.32 1.7.16.43.36.73.68 1.05.32.32.62.52 1.05.68.32.13.8.28 1.7.32 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c.9-.04 1.38-.19 1.7-.32.43-.16.73-.36 1.05-.68.32-.32.52-.62.68-1.05.13-.32.28-.8.32-1.7.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.04-.9-.19-1.38-.32-1.7-.16-.43-.36-.73-.68-1.05-.32-.32-.62-.52-1.05-.68-.32-.13-.8-.28-1.7-.32-1.24-.06-1.61-.07-4.75-.07m0 3.37a4.45 4.45 0 110 8.9 4.45 4.45 0 010-8.9m0 7.35a2.9 2.9 0 100-5.8 2.9 2.9 0 000 5.8m5.66-7.55a1.04 1.04 0 11-2.08 0 1.04 1.04 0 012.08 0"></path></svg></a>
+        <a href="#" aria-label="TikTok" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.1v12.4a2.42 2.42 0 11-2.42-2.42c.25 0 .49.04.72.11V9.9a5.6 5.6 0 00-.72-.05 5.52 5.52 0 105.52 5.52V9.01a7.35 7.35 0 004.27 1.37V7.28a4.28 4.28 0 01-3.21-1.46z"></path></svg></a>
+        <a href="#" aria-label="Spotify" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20m4.59 14.44a.62.62 0 01-.86.21c-2.35-1.44-5.3-1.76-8.79-.97a.62.62 0 11-.28-1.22c3.82-.87 7.09-.5 9.72 1.11.3.18.39.57.21.87m1.23-2.73a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.5c3.63-1.09 8.15-.56 11.24 1.34.37.22.48.7.25 1.07m.1-2.85c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 11-.54-1.8c3.54-1.07 9.42-.87 13.14 1.34a.94.94 0 01-.96 1.62"></path></svg></a>
+        <a href="#" aria-label="YouTube" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M23 12s0-3.2-.41-4.74a2.4 2.4 0 00-1.69-1.7C19.36 5.15 12 5.15 12 5.15s-7.36 0-8.9.41a2.4 2.4 0 00-1.69 1.7C1 8.8 1 12 1 12s0 3.2.41 4.74c.23.85.89 1.47 1.69 1.7 1.54.41 8.9.41 8.9.41s7.36 0 8.9-.41a2.4 2.4 0 001.69-1.7C23 15.2 23 12 23 12M9.75 15.02V8.98L15.5 12l-5.75 3.02z"></path></svg></a>
+      </div>
+    </div>
+
+    <div style="padding:0 0 8px;line-height:0"><img src="{{ logo.footer }}" alt="blurproject" style="width:100%;display:block"></div>
+
+    <div style="max-width:1600px;margin:0 auto;padding:22px 0;border-top:1px solid {{ theme.line }};display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ theme.muted }}">
+      <span>© 2026 Blur Project®. All rights reserved.</span>
+      <img src="assets/signature-navy.png" alt="yours" style="height:36px;width:auto;flex:none;display:block">
+      <div style="display:flex;gap:7px">
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">VISA</span>
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">MASTERCARD</span>
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">APPLE PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- mobile menu overlay -->
+  <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:70;background:{{ theme.bg }};color:{{ theme.fg }};padding:clamp(16px,4vw,52px);display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;height:62px">
+        <span style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600">Menu</span>
+        <button onClick="{{ toggleMobile }}" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:none;border:none;color:inherit;cursor:pointer">{{ t.close }}</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:4px;margin-top:34px">
+        <a href="Blur Project.dc.html#shop" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navShop }}</a>
+        <a href="Каталог.dc.html" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navCatalog }}</a>
+        <a href="Blur Project.dc.html#accessories" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navAccessories }}</a>
+        <a href="Профіль.dc.html" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navAccount }}</a>
+      </nav>
+      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:inline-flex;border:1px solid {{ theme.line }};border-radius:999px;padding:2px;position:relative;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">
+          <span style="position:absolute;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:999px;background:{{ theme.fg }};z-index:1;transition:transform .45s ease;transform:{{ langThumb }}"></span>
+          <button onClick="{{ setLangUk }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.uk }};background:none;border:none;cursor:pointer;font:inherit">УКР</button>
+          <button onClick="{{ setLangEn }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.en }};background:none;border:none;cursor:pointer;font:inherit">ENG</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- search overlay -->
+  <div style="position:fixed;top:0;left:0;right:0;z-index:82;background:{{ theme.bg }};border-bottom:1px solid {{ theme.line }};padding:20px clamp(16px,4vw,52px);transform:{{ searchTransform }};transition:transform .4s ease;display:flex;gap:14px;align-items:center">
+    <input type="search" value="{{ searchValue }}" onChange="{{ setSearchValue }}" onKeyDown="{{ onSearchKey }}" placeholder="{{ t.searchPh }}" aria-label="Search" style="flex:1;background:none;border:none;color:{{ theme.fg }};font-size:22px;font-family:'Archivo Expanded';font-weight:600;outline:none">
+    <button onClick="{{ closeSearch }}" style="font-size:12px;background:none;border:none;color:inherit;cursor:pointer">✕</button>
+  </div>
+
+  <!-- cart scrim + drawer -->
+  <div onClick="{{ closeCart }}" style="position:fixed;inset:0;z-index:80;background:rgba(1,10,30,.5);opacity:{{ cartScrimOpacity }};visibility:{{ cartVisibility }};transition:opacity .35s ease"></div>
+  <aside aria-label="Cart" style="position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(400px,100%);background:{{ theme.bg }};color:{{ theme.fg }};transform:{{ cartTransform }};transition:transform .45s ease;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,52px);border-bottom:1px solid {{ theme.line }}">
+      <h3 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0">{{ t.cart }} ({{ cartCount }})</h3>
+      <button onClick="{{ closeCart }}" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:none;border:none;color:inherit;cursor:pointer">{{ t.close }}</button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:8px clamp(16px,4vw,52px)">
+      <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:60px 0;text-align:center;color:{{ theme.muted }};font-size:14px">{{ t.cartEmpty }}</div>
+      </sc-if>
+      <sc-for list="{{ cartItems }}" as="ci" hint-placeholder-count="0">
+        <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid {{ theme.line }}">
+          <img src="{{ ci.img }}" alt="" style="width:64px;height:82px;object-fit:cover;background:{{ theme.field }}">
+          <div style="flex:1;font-size:13px">
+            <div style="font-weight:600">{{ ci.name }}</div>
+            <div style="color:{{ theme.muted }};font-size:12px;margin-top:3px">{{ ci.color }} · {{ ci.size }}</div>
+          </div>
+          <div style="font-weight:600;font-size:13px">{{ ci.price }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding:20px clamp(16px,4vw,52px);border-top:1px solid {{ theme.line }}">
+      <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px"><span>{{ t.subtotal }}</span><span>{{ cartTotal }}</span></div>
+      <a href="Оформлення.dc.html" style="width:100%;box-sizing:border-box;justify-content:center;background:{{ theme.fg }};color:{{ theme.bg }};border:1.5px solid {{ theme.fg }};padding:16px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none">{{ t.checkout }}</a>
+    </div>
+  </aside>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TEXT = {
+  tgSubscribe: ['Підписатись у Telegram', 'Subscribe on Telegram'],
+  tgSubscribeNote: ['Новини про дропи приходитимуть у бот @blurproject_bot', 'Drop news arrives via @blurproject_bot'],
+  navShop: ['Магазин', 'Shop'],
+  navCatalog: ['Каталог', 'Catalog'],
+  navAccessories: ['Аксесуари', 'Accessories'],
+  navBrand: ['Бренд', 'About'],
+  navAccount: ['Акаунт', 'Account'],
+  megaCategories: ['Категорії', 'Categories'],
+  megaByColor: ['За кольором', 'By color'],
+  search: ['Пошук', 'Search'],
+  cart: ['Кошик', 'Cart'],
+  registerTitle: ['Створити акаунт', 'Create account'],
+  loginTitle: ['Вхід', 'Log in'],
+  registerSub: ['Приєднуйтесь до Blur Project® — керуйте замовленнями, списком бажань і поверненнями в одному місці.', 'Join Blur Project® — manage your orders, wishlist and returns all in one place.'],
+  loginSub: ['З поверненням. Увійдіть у свій акаунт.', 'Welcome back. Log in to your account.'],
+  registerBtn: ['Зареєструватися', 'Create account'],
+  loginBtn: ['Увійти', 'Log in'],
+  haveAccount: ['Вже маєте акаунт?', 'Already have an account?'],
+  noAccount: ['Немає акаунту?', "Don't have an account?"],
+  switchToLogin: ['Увійти', 'Log in'],
+  switchToRegister: ['Зареєструватися', 'Sign up'],
+  fieldFirst: ["Ім'я", 'First name'],
+  fieldLast: ['Прізвище', 'Last name'],
+  fieldEmail: ['Ел. пошта', 'Email'],
+  fieldPassword: ['Пароль', 'Password'],
+  fieldConfirm: ['Підтвердіть пароль', 'Confirm password'],
+  errFillAll: ['Заповніть усі поля', 'Please fill in all fields'],
+  errPassShort: ['Пароль має містити щонайменше 6 символів', 'Password must be at least 6 characters'],
+  errPassMatch: ['Паролі не збігаються', 'Passwords do not match'],
+  errEmailTaken: ['Акаунт із цією поштою вже існує', 'An account with this email already exists'],
+  errNoMatch: ['Невірна пошта або пароль', 'Incorrect email or password'],
+  accountEyebrow: ['Мій акаунт', 'My Account'],
+  accMyOrders: ['Мої замовлення', 'My Orders'],
+  accMyWishlist: ['Список бажань', 'My Wishlist'],
+  accReturns: ['Повернення', 'Returns'],
+  accLogOut: ['Вийти', 'Log Out'],
+  wishEmptyTitle: ['Список бажань порожній', 'Your Wishlist is Empty'],
+  wishEmptyDesc: ['Наразі ваш список бажань порожній.\nДодавайте товари, натискаючи на іконку серця, щоб зберегти їх тут.', 'At the moment, your wishlist is empty.\nStart wishlisting items by clicking the heart button to save them here.'],
+  menNew: ["Новинки чоловічого", "Men's New Arrivals"],
+  womenNew: ["Новинки жіночого", "Women's New Arrivals"],
+  ordersEmptyTitle: ['Замовлень ще немає', 'No Orders Yet'],
+  ordersEmptyDesc: ['Ви ще не робили замовлень. Щойно оформите — вони зʼявляться тут.', "You haven't placed any orders yet. Once you do, they'll appear here."],
+  startShopping: ['До покупок', 'Start Shopping'],
+  returnsEmptyTitle: ['Повернень немає', 'No Returns'],
+  returnsEmptyDesc: ['У вас немає активних повернень. Оформити повернення можна протягом 30 днів після отримання замовлення.', 'You have no active returns. You can request a return within 30 days of receiving your order.'],
+  returnsPolicy: ['Політика повернень', 'Returns Policy'],
+  statusProcessing: ['В обробці', 'Processing'],
+  statusShipped: ['Відправлено', 'Shipped'],
+  statusDelivered: ['Доставлено', 'Delivered'],
+  ttnLabel: ['Номер накладної (ТТН)', 'Tracking number'],
+  ordersItems: ['товар(ів)', 'item(s)'],
+  returnsIntro: ['Оберіть замовлення для повернення. Приймаємо протягом 30 днів після отримання.', 'Choose an order to return. Accepted within 30 days of delivery.'],
+  returnRequest: ['Оформити повернення', 'Request return'],
+  returnRequested: ['Повернення оформлено', 'Return requested'],
+  stayInLoop: ["Будь на зв'язку", 'Stay in the loop'],
+  subscribeOffer: ['Підпишись на розсилку й отримай −10%', 'Sign up to our emails and get 10% off'],
+  subscribeBtn: ['Підписатись', 'Subscribe'],
+  selectPrefs: ['Обери вподобання:', 'Select your preferences:'],
+  consent: ['Я погоджуюсь отримувати контент від Blur Project електронною поштою та прийняв(-ла)', 'I agree to receive content from Blur Project via email and have read and accept the'],
+  privacyPolicy: ['Політику приватності', 'Privacy Policy'],
+  careers: ["Кар'єра", 'Careers'],
+  returns: ['Повернення', 'Returns'],
+  orderTracking: ['Відстеження замовлення', 'Order Tracking'],
+  contact: ['Контакти', 'Contact'],
+  boringStuff: ['Формальності', 'Boring stuff'],
+  legalNotice: ['Правова інформація', 'Legal Notice'],
+  terms: ['Умови використання', 'Terms and Conditions'],
+  countryLang: ['Країна та мова', 'Country & Language'],
+  close: ['Закрити ✕', 'Close ✕'],
+  cartEmpty: ['Кошик порожній', 'Your cart is empty'],
+  subtotal: ['Разом', 'Subtotal'],
+  checkout: ['Оформити замовлення', 'Checkout'],
+  searchPh: ['Пошук товарів…', 'Search products…'],
+  joinClub: ['Приєднуйся до клубу', 'Join the club'],
+  joinDesc: ['Ранній доступ до дропів, закриті превʼю лукбуків і бонуси клубу.', 'Early access to drops, private lookbook previews and club perks.'],
+  joinBtn: ['Приєднатись', 'Join Now'],
+};
+
+const ANNOUNCE = [
+  ['Безкоштовна доставка від ₴2500 по Україні', 'Free shipping on orders over ₴2500'],
+  ['Tennis Club — SS26 у продажу', 'Tennis Club — SS26 out now'],
+  ['Blur Project® — зроблено в Україні', 'Blur Project® — made in Ukraine'],
+];
+
+const THEME_LIGHT = { bg: '#ffffff', fg: '#012D6A', line: 'rgba(1,45,106,.14)', muted: 'rgba(1,45,106,.52)', field: 'rgba(0,0,0,.03)', invBg: '#012D6A', invFg: '#ffffff' };
+
+const EMPTY_FORM = { first: '', last: '', email: '', password: '', confirm: '' };
+
+class Component extends DCLogic {
+  state = {
+    lang: (function(){ try { return localStorage.getItem('bp_lang') || 'en'; } catch (e) { return 'en'; } })(),
+    isMobile: false,
+    mobileOpen: false,
+    megaOpen: false,
+    searchOpen: false,
+    searchValue: '',
+    cartOpen: false,
+    cart: [],
+    wish: {},
+    announceIndex: 0,
+    newsletterValue: '',
+    authMode: 'register',
+    authError: '',
+    authBusy: false,
+    form: { ...EMPTY_FORM },
+    currentUser: null,
+    activeTab: 'wishlist',
+    storeAnnounce: null,
+    storeImages: null,
+    storeOrders: [],
+    dbOrders: null,
+    storeReturns: {},
+  };
+
+  _pullSite() {
+    try {
+      const cached = sessionStorage.getItem('bp_site_ts');
+      if (cached && Date.now() - Number(cached) < 60000) return;
+    } catch (e) {}
+    fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'getSite' }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.data) return;
+        const keys = Object.keys(d.data);
+        keys.forEach(k => { try { localStorage.setItem(k, JSON.stringify(d.data[k])); } catch (e) {} });
+        try { sessionStorage.setItem('bp_site_ts', String(Date.now())); } catch (e) {}
+        if (keys.length && this._loadStore) this._loadStore();
+      }).catch(() => {});
+  }
+
+  componentDidMount() {
+    this._pullSite();
+    this._loadStore();
+    this._onStorage = () => this._loadStore();
+    window.addEventListener('storage', this._onStorage);
+    const check = () => this.setState({ isMobile: window.innerWidth <= 768 });
+    check();
+    window.addEventListener('resize', check);
+    this._resize = check;
+    this._interval = setInterval(() => {
+      this.setState(s => ({ announceIndex: (s.announceIndex + 1) % ANNOUNCE.length }));
+    }, 3800);
+
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = null;
+        if (!this._pinWrap || !this._pinInner) return;
+        const wrapRect = this._pinWrap.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const extra = wrapRect.height - vh;
+        let offset = 0;
+        if (extra > 0) offset = Math.min(Math.max(-wrapRect.top, 0), extra);
+        this._pinInner.style.transform = 'translateY(' + offset + 'px)';
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    this._onScroll();
+
+    // restore session
+    try {
+      const token = localStorage.getItem('bp_token');
+      if (token) {
+        fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'me', token }) })
+          .then(r => r.ok ? r.json() : null)
+          .then(data => { if (data && data.user) { const u = data.user; this.setState({ currentUser: { first: u.firstName, last: u.lastName, email: u.email, phone: u.phone, city: u.city, address: u.address, postal: u.postal } }); this._loadOrders(u.email); } })
+          .catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  componentWillUnmount() {
+    if (this._onStorage) window.removeEventListener('storage', this._onStorage);
+    if (this._resize) window.removeEventListener('resize', this._resize);
+    if (this._interval) clearInterval(this._interval);
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll);
+      window.removeEventListener('resize', this._onScroll);
+    }
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  _loadStore() {
+    try {
+      const a = localStorage.getItem('bp_announce');
+      const img = localStorage.getItem('bp_images');
+      const p = localStorage.getItem('bp_products');
+      this.setState({
+        storeAnnounce: a ? JSON.parse(a) : null,
+        storeImages: img ? JSON.parse(img) : null,
+        storeProducts: p ? JSON.parse(p) : null,
+        storeOrders: (() => { try { return JSON.parse(localStorage.getItem('bp_orders') || '[]'); } catch (e) { return []; } })(),
+        storeReturns: (() => { try { return JSON.parse(localStorage.getItem('bp_returns') || '{}'); } catch (e) { return {}; } })(),
+        cart: (() => { try { const c = localStorage.getItem('bp_cart'); return c ? JSON.parse(c) : []; } catch (e) { return []; } })(),
+        wish: (() => { try { const w = localStorage.getItem('bp_wish'); return w ? JSON.parse(w) : {}; } catch (e) { return {}; } })(),
+      });
+    } catch(e) {}
+  }
+  L(key) {
+    const pair = TEXT[key];
+    if (!pair) return '';
+    return this.state.lang === 'uk' ? pair[0] : pair[1];
+  }
+
+  loadUsers() {
+    try { return JSON.parse(localStorage.getItem('bp_users') || '[]'); } catch (e) { return []; }
+  }
+  saveUsers(u) {
+    try { localStorage.setItem('bp_users', JSON.stringify(u)); } catch (e) {}
+  }
+
+  updateForm(key, val) {
+    this.setState(st => ({ form: { ...st.form, [key]: val }, authError: '' }));
+  }
+
+  submitAuth = (e) => {
+    e.preventDefault();
+    const s = this.state;
+    const f = s.form;
+    const isReg = s.authMode === 'register';
+    const email = (f.email || '').trim().toLowerCase();
+    if (isReg) {
+      if (!f.first.trim() || !email || !f.password) return this.setState({ authError: this.L('errFillAll') });
+      if (f.password.length < 6) return this.setState({ authError: this.L('errPassShort') });
+      if (f.password !== f.confirm) return this.setState({ authError: this.L('errPassMatch') });
+    } else {
+      if (!email || !f.password) return this.setState({ authError: this.L('errFillAll') });
+    }
+    this.setState({ authBusy: true, authError: '' });
+    fetch('/api/auth', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: isReg ? 'signup' : 'login', email, password: f.password, firstName: f.first, lastName: f.last }),
+    }).then(r => r.json().then(data => ({ ok: r.ok, status: r.status, data })).catch(() => ({ ok: r.ok, status: r.status, data: null }))).then(({ ok, status, data }) => {
+      if (!ok) {
+        const err = (data && (data.error || data.errorMessage || data.message)) || (data ? JSON.stringify(data) : 'empty response');
+        const msg = err === 'Email already registered' ? this.L('errEmailTaken')
+          : err === 'Invalid email or password' ? this.L('errNoMatch')
+          : (err || this.L('errNoMatch'));
+        this.setState({ authBusy: false, authError: msg + ' [HTTP ' + status + ']' });
+        return;
+      }
+      const u = data.user;
+      const cu = { first: u.firstName, last: u.lastName, email: u.email, phone: u.phone, city: u.city, address: u.address, postal: u.postal };
+      try { localStorage.setItem('bp_token', data.token); localStorage.setItem('bp_session', u.email); } catch (e) {}
+      this.setState({ authBusy: false, currentUser: cu, authError: '', activeTab: 'wishlist', form: { ...EMPTY_FORM } });
+      this._loadOrders(u.email);
+    }).catch((e) => { this.setState({ authBusy: false, authError: 'Request failed: ' + ((e && e.message) || e) }); });
+  };
+
+  logout = () => {
+    let token = null;
+    try { token = localStorage.getItem('bp_token'); } catch (e) {}
+    try { localStorage.removeItem('bp_session'); localStorage.removeItem('bp_token'); } catch (e) {}
+    if (token) fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout', token }) }).catch(() => {});
+    this.setState({ currentUser: null, authMode: 'login', authError: '', activeTab: 'wishlist', form: { ...EMPTY_FORM }, dbOrders: null });
+  };
+
+  _loadOrders(email) {
+    if (!email) return;
+    fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'myOrders', email }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && Array.isArray(d.orders)) this.setState({ dbOrders: d.orders }); })
+      .catch(() => {});
+    if (!this._onFocus) {
+      this._onFocus = () => { const cu = this.state.currentUser; if (cu && cu.email) this._loadOrders(cu.email); };
+      window.addEventListener('focus', this._onFocus);
+    }
+  };
+
+  requestReturn = (orderNo) => {
+    fetch('/api/store', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'requestReturn', orderNo }),
+    }).catch(() => {});
+    this.setState(st => {
+      const r = { ...(st.storeReturns || {}), [orderNo]: { date: new Date().toISOString() } };
+      try { localStorage.setItem('bp_returns', JSON.stringify(r)); } catch (e) {}
+      return { storeReturns: r };
+    });
+  };
+
+  renderVals() {
+    const s = this.state;
+    const theme = THEME_LIGHT;
+    const t = {};
+    Object.keys(TEXT).forEach(k => { t[k] = this.L(k); });
+    t.langLabel = s.lang === 'uk' ? 'Українська' : 'English';
+
+    const isRegister = s.authMode === 'register';
+    t.authTitle = isRegister ? this.L('registerTitle') : this.L('loginTitle');
+    t.authSubtitle = isRegister ? this.L('registerSub') : this.L('loginSub');
+    t.authBtn = isRegister ? this.L('registerBtn') : this.L('loginBtn');
+    t.authSwitchPrompt = isRegister ? this.L('haveAccount') : this.L('noAccount');
+    t.authSwitchAction = isRegister ? this.L('switchToLogin') : this.L('switchToRegister');
+
+    const announceItems = (s.storeAnnounce || ANNOUNCE).map((pair, i) => ({
+      text: s.lang === 'uk' ? pair[0] : pair[1],
+      on: i === s.announceIndex ? 1 : 0,
+    }));
+    const _annT = (s.storeAnnounce || ANNOUNCE).map(p => s.lang === 'uk' ? p[0] : p[1]);
+    const _loop = []; for (let i = 0; i < 8; i++) _loop.push(_annT[i % _annT.length]);
+    const marqueeStrip = [..._loop, ..._loop].map((text, i) => ({ id: i, text }));
+
+    const cu = s.currentUser;
+    const greeting = cu ? (s.lang === 'uk' ? 'Привіт, ' + (cu.first || '') : 'Hi, ' + (cu.first || '')) : '';
+
+    const tabDefs = [
+      { id: 'orders', key: 'accMyOrders' },
+      { id: 'wishlist', key: 'accMyWishlist' },
+      { id: 'returns', key: 'accReturns' },
+    ];
+    const tabs = tabDefs.map(td => {
+      const active = s.activeTab === td.id;
+      return {
+        id: td.id,
+        label: t[td.key],
+        color: active ? theme.fg : theme.muted,
+        weight: active ? 700 : 400,
+        bar: active ? theme.fg : 'transparent',
+        onClick: () => this.setState({ activeTab: td.id }),
+      };
+    });
+
+    const cartItems = s.cart.map((ci, i) => ({ ...ci, id: i }));
+    const cartTotalNum = s.cart.reduce((sum, i) => sum + i.num, 0);
+
+    const _uk = s.lang === 'uk';
+    const _fmtMoney = (n) => '\u20b4' + String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const _fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(_uk ? 'uk-UA' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } };
+    const _statusLabels = { processing: this.L('statusProcessing'), shipped: this.L('statusShipped'), delivered: this.L('statusDelivered') };
+    const _statusColor = { processing: theme.muted, shipped: '#b45309', delivered: '#15803d' };
+    const _myOrders = s.dbOrders !== null ? s.dbOrders : (s.storeOrders || []).filter(o => cu && o.email === cu.email);
+    const orders = _myOrders.map(o => ({
+      orderNo: o.orderNo,
+      dateFmt: _fmtDate(o.date),
+      totalFmt: _fmtMoney(o.total),
+      statusLabel: _statusLabels[o.status || 'processing'] || _statusLabels.processing,
+      statusColor: _statusColor[o.status || 'processing'] || theme.muted,
+      ttn: o.ttn || '',
+      hasTtn: !!o.ttn,
+      ttnLabel: this.L('ttnLabel'),
+      itemCountLabel: (o.items || []).reduce((n, it) => n + (it.qty || 1), 0) + ' ' + this.L('ordersItems'),
+      items: (o.items || []).map(it => ({ name: it.name, size: it.size, qty: it.qty, lineTotal: it.lineTotal, img: it.img || 'assets/img7.png' })),
+    }));
+    const returnItems = _myOrders.map(o => {
+      const req = !!o.returnedAt || !!(s.storeReturns || {})[o.orderNo];
+      return {
+        orderNo: o.orderNo, dateFmt: _fmtDate(o.date), totalFmt: _fmtMoney(o.total),
+        requested: req,
+        actionLabel: req ? this.L('returnRequested') : this.L('returnRequest'),
+        btnBg: req ? theme.field : theme.fg,
+        btnColor: req ? theme.muted : theme.bg,
+        btnBorder: req ? theme.line : theme.fg,
+        btnCursor: req ? 'default' : 'pointer',
+        onRequest: () => { if (!req) this.requestReturn(o.orderNo); },
+      };
+    });
+    const hasOrders = orders.length > 0;
+
+    return {
+      theme: { ...theme, hdrBg: theme.bg, hdrLine: theme.line },
+      t,
+      isMobile: s.isMobile,
+      megaOpen: s.megaOpen,
+      openMega: () => !s.isMobile && this.setState({ megaOpen: true }),
+      closeMega: () => this.setState({ megaOpen: false }),
+      mobileOpen: s.mobileOpen,
+      toggleMobile: () => this.setState(st => ({ mobileOpen: !st.mobileOpen })),
+      logo: { header: (s.storeImages && s.storeImages.logoHeader) || 'assets/img2.png', footer: (s.storeImages && s.storeImages.logoFooter) || 'assets/img14.png' },
+      wishFillHeader: Object.values(s.wish).some(Boolean) ? 'currentColor' : 'none',
+      pinWrapRef: (el) => { this._pinWrap = el; },
+      pinInnerRef: (el) => { this._pinInner = el; },
+      langThumb: s.lang === 'uk' ? 'translateX(0)' : 'translateX(100%)',
+      langBtnColor: {
+        uk: s.lang === 'uk' ? theme.invFg : theme.muted,
+        en: s.lang === 'en' ? theme.invFg : theme.muted,
+      },
+      setLangUk: () => { try { localStorage.setItem('bp_lang', 'uk'); } catch (e) {} this.setState({ lang: 'uk' }); },
+      setLangEn: () => { try { localStorage.setItem('bp_lang', 'en'); } catch (e) {} this.setState({ lang: 'en' }); },
+      openSearch: () => this.setState({ searchOpen: true }),
+      closeSearch: () => this.setState({ searchOpen: false }),
+      searchTransform: s.searchOpen ? 'translateY(0)' : 'translateY(-100%)',
+      searchValue: s.searchValue,
+      setSearchValue: (e) => this.setState({ searchValue: e.target.value }),
+      onSearchKey: (e) => { if (e.key === 'Enter') { const v = (this.state.searchValue || '').trim(); location.href = 'Каталог.dc.html' + (v ? ('?q=' + encodeURIComponent(v)) : ''); } },
+      announceItems,
+      marqueeStrip,
+
+      // auth / account
+      showAuth: !cu,
+      showDashboard: !!cu,
+      isRegister,
+      authError: s.authError,
+      formFirst: s.form.first,
+      formLast: s.form.last,
+      formEmail: s.form.email,
+      formPassword: s.form.password,
+      formConfirm: s.form.confirm,
+      onFirst: (e) => this.updateForm('first', e.target.value),
+      onLast: (e) => this.updateForm('last', e.target.value),
+      onEmail: (e) => this.updateForm('email', e.target.value),
+      onPassword: (e) => this.updateForm('password', e.target.value),
+      onConfirm: (e) => this.updateForm('confirm', e.target.value),
+      submitAuth: this.submitAuth,
+      toggleAuthMode: () => this.setState(st => ({ authMode: st.authMode === 'register' ? 'login' : 'register', authError: '' })),
+      logout: this.logout,
+      greeting,
+      tabs,
+      isOrders: s.activeTab === 'orders',
+      isWishlist: s.activeTab === 'wishlist',
+      isReturns: s.activeTab === 'returns',
+      orders, returnItems, hasOrders, noOrders: !hasOrders,
+      returnsIntro: this.L('returnsIntro'),
+      wishCount: Object.values(s.wish).filter(Boolean).length,
+      hasWish: (s.storeProducts || []).some(p => s.wish[p.id]),
+      noWish: !(s.storeProducts || []).some(p => s.wish[p.id]),
+      wishProducts: (s.storeProducts || []).filter(p => s.wish[p.id]).map(p => ({
+        id: p.id,
+        name: s.lang === 'uk' ? (p.nameUk || p.nameEn) : (p.nameEn || p.nameUk),
+        main: p.mainImg, hasImg: !!p.mainImg, noImg: !p.mainImg,
+        priceFmt: '\u20b4' + String(Number(p.price) || 2500).replace(/\B(?=(\d{3})+(?!\d))/g, ' '),
+        href: '\u0422\u043e\u0432\u0430\u0440.dc.html?id=' + p.id,
+        remove: () => this.setState(st => { const wish = { ...st.wish }; delete wish[p.id]; try { localStorage.setItem('bp_wish', JSON.stringify(wish)); } catch (e) {} return { wish }; }),
+      })),
+
+      cartCount: s.cart.length,
+      hasCart: s.cart.length > 0,
+      openCart: () => this.setState({ cartOpen: true }),
+      closeCart: () => this.setState({ cartOpen: false }),
+      cartOpen: s.cartOpen,
+      cartTransform: s.cartOpen ? 'translateX(0)' : 'translateX(100%)',
+      cartScrimOpacity: s.cartOpen ? 1 : 0,
+      cartVisibility: s.cartOpen ? 'visible' : 'hidden',
+      cartEmpty: s.cart.length === 0,
+      cartItems,
+      cartTotal: '₴' + cartTotalNum.toLocaleString('uk-UA'),
+      toggleLang: () => this.setState(st => { const nl = st.lang === 'uk' ? 'en' : 'uk'; try { localStorage.setItem('bp_lang', nl); } catch (e) {} return { lang: nl }; }),
+      newsletterValue: s.newsletterValue,
+      setNewsletterValue: (e) => this.setState({ newsletterValue: e.target.value }),
+      submitNewsletter: (e) => {
+        e.preventDefault();
+        this.setState({ newsletterValue: s.lang === 'uk' ? 'Дякуємо ✓' : 'Thanks ✓' });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

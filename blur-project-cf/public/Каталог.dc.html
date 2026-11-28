@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- bp-meta -->
+<title>Каталог — Blur Project®</title>
+<meta name="description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#012D6A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blur Project®">
+<meta property="og:title" content="Каталог — Blur Project®">
+<meta property="og:description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<meta property="og:image" content="https://blurproject-ua.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /bp-meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..800;1,400..700&family=Archivo+Expanded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@keyframes bp-kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes bp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bp-scroll{to{transform:translateX(-50%)}}
+@keyframes bp-shimmer{to{transform:translateX(100%)}}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:#012D6A;color:#fff}
+</style>
+</helmet>
+
+<div style="background:{{ theme.bg }};color:{{ theme.fg }};font-family:'Archivo',system-ui,sans-serif;line-height:1.5;overflow-x:hidden;transition:background-color .5s ease,color .5s ease;min-height:100vh">
+
+  <!-- announce bar -->
+  <div style="background:{{ theme.invBg }};color:{{ theme.invFg }};height:36px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:60;transition:background-color .5s ease,color .5s ease">
+    <div style="position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;width:max-content;animation:bp-scroll 38s linear infinite;white-space:nowrap">
+      <sc-for list="{{ marqueeStrip }}" as="m" hint-placeholder-count="8">
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center">{{ m.text }}<span style="opacity:.45;padding:0 22px">•</span></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,4vw,52px);height:62px;background:{{ theme.hdrBg }};border-bottom:1px solid {{ theme.hdrLine }};transition:background-color .4s ease,border-color .4s ease,color .5s ease">
+
+    <!-- left: logo + primary link -->
+    <div style="display:flex;align-items:center;gap:32px;min-width:0">
+      <a href="Blur Project.dc.html" style="height:20px;flex:none" aria-label="Blur Project">
+        <img src="{{ logo.header }}" alt="Blur Project" style="height:100%;width:auto;display:block">
+      </a>
+      <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+        <span style="position:relative" onMouseEnter="{{ openMega }}" onMouseLeave="{{ closeMega }}">
+          <a href="Blur Project.dc.html#shop" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0;display:inline-block;opacity:{{ megaOpen }}">{{ t.navShop }}</a>
+          <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:100%;left:0;background:{{ theme.bg }};border:1px solid {{ theme.line }};min-width:240px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;z-index:5;box-shadow:0 12px 24px rgba(1,45,106,.12)">
+              <h5 style="grid-column:1/-1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:{{ theme.muted }};margin:4px 0;font-weight:700">{{ t.megaCategories }}</h5>
+              <a href="#shop" style="font-size:13px;padding:5px 0">Tennis Tee</a>
+              <a href="#accessories" style="font-size:13px;padding:5px 0">Accessories</a>
+              <h5 style="grid-column:1/-1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:{{ theme.muted }};margin:4px 0;font-weight:700">{{ t.megaByColor }}</h5>
+              <a href="#shop" style="font-size:13px;padding:5px 0">Navy</a>
+              <a href="#shop" style="font-size:13px;padding:5px 0">White</a>
+              <a href="#shop" style="font-size:13px;padding:5px 0">Black</a>
+              <a href="#" style="font-size:13px;padding:5px 0">Women's</a>
+            </div>
+          </sc-if>
+        </span>
+        <a href="Каталог.dc.html" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0;display:inline-block" style-hover="opacity:.55">{{ t.navCatalog }}</a>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMobile }}" style="display:flex;flex-direction:column;gap:5px;width:24px;background:none;border:none;padding:0;cursor:pointer">
+        <span style="height:1.5px;background:{{ theme.fg }}"></span><span style="height:1.5px;background:{{ theme.fg }}"></span><span style="height:1.5px;background:{{ theme.fg }}"></span>
+      </button>
+    </sc-if>
+
+    <!-- center-right: secondary nav -->
+    <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;gap:32px;align-items:center;margin-left:auto">
+        <a href="Blur Project.dc.html#accessories" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0" style-hover="opacity:.55">{{ t.navAccessories }}</a>
+        <a href="Blur Project.dc.html#about" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:20px 0" style-hover="opacity:.55">{{ t.navBrand }}</a>
+      </nav>
+    </sc-if>
+
+    <!-- right: theme kit + icons -->
+    <div style="display:flex;gap:20px;align-items:center;flex:none">
+      <sc-if value="{{ !isMobile }}" hint-placeholder-val="{{ true }}">
+        <div style="display:inline-flex;border:1px solid {{ theme.line }};border-radius:999px;padding:2px;position:relative;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">
+          <span style="position:absolute;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:999px;background:{{ theme.fg }};z-index:1;transition:transform .45s ease,background-color .5s ease;transform:{{ langThumb }}"></span>
+          <button onClick="{{ setLangUk }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.uk }};background:none;border:none;cursor:pointer;font:inherit">УКР</button>
+          <button onClick="{{ setLangEn }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.en }};background:none;border:none;cursor:pointer;font:inherit">ENG</button>
+        </div>
+        <button onClick="{{ openSearch }}" style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:none;border:none;color:inherit;cursor:pointer" style-hover="opacity:.55">{{ t.search }}</button>
+        <a href="Профіль.dc.html" aria-label="Account" style="display:flex;align-items:center;justify-content:center;color:{{ theme.fg }}" style-hover="opacity:.55">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c1.4-3.6 4.4-5.4 7.5-5.4S18.1 16.4 19.5 20"></path></svg>
+        </a>
+        <button aria-label="Wishlist" onClick="{{ openCart }}" style="display:flex;align-items:center;gap:5px;background:none;border:none;color:inherit;cursor:pointer;padding:0" style-hover="opacity:.55">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="{{ wishFillHeader }}" stroke="currentColor" stroke-width="1.6"><path d="M12 21C11.9 21 4.5 14.3 4.5 9.2 4.5 6.6 6.4 4.8 8.8 4.8 10.4 4.8 11.6 5.7 12 6.3 12.4 5.7 13.6 4.8 15.2 4.8 17.6 4.8 19.5 6.6 19.5 9.2 19.5 14.3 12.1 21 12 21Z"></path></svg>
+        </button>
+      </sc-if>
+      <button onClick="{{ openCart }}" aria-label="Cart" style="display:flex;align-items:center;gap:6px;background:none;border:none;color:inherit;cursor:pointer;padding:0" style-hover="opacity:.55">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+        <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="min-width:17px;height:17px;border-radius:50%;background:{{ theme.fg }};color:{{ theme.bg }};font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ cartCount }}</span></sc-if>
+      </button>
+    </div>
+  </header>
+
+  <!-- catalog page title -->
+  <section style="padding:clamp(18px,2.5vw,30px) clamp(16px,4vw,52px) clamp(12px,1.6vw,18px)">
+    <div style="max-width:1600px;margin:0 auto">
+      <div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:{{ theme.muted }};margin-bottom:8px">Blur Project®</div>
+      <h1 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(32px,5.5vw,64px);margin:0">{{ t.catalogTitle }}</h1>
+    </div>
+  </section>
+
+  <!-- catalog -->
+  <section style="padding:clamp(14px,2vw,26px) clamp(16px,4vw,52px) clamp(52px,7vw,104px)">
+    <div style="max-width:1600px;margin:0 auto">
+      <div style="display:flex;flex-direction:column;gap:16px;border-bottom:1px solid {{ theme.line }};padding-bottom:20px;margin-bottom:clamp(24px,3.5vw,40px)">
+        <div style="position:relative;max-width:440px">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:{{ theme.muted }}"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input value="{{ catalogSearch }}" onInput="{{ setCatalogSearch }}" placeholder="{{ t.searchProducts }}" style="width:100%;box-sizing:border-box;padding:12px 14px 12px 40px;border:1.5px solid {{ theme.line }};border-radius:10px;background:{{ theme.bg }};color:{{ theme.fg }};font:inherit;font-size:13.5px;outline:none">
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+          <div style="display:flex;gap:20px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-bottom:4px">
+            <sc-for list="{{ catCategories }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.onClick }}" style="background:none;border:none;padding:0;font-size:12.5px;font-weight:{{ c.weight }};color:{{ c.color }};text-decoration:{{ c.underline }};text-underline-offset:6px;cursor:pointer;white-space:nowrap">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ genderFilters }}" as="gf" hint-placeholder-count="4">
+              <button onClick="{{ gf.onClick }}" style="padding:7px 14px;border-radius:999px;border:1.5px solid {{ gf.border }};background:{{ gf.bg }};color:{{ gf.color }};font:inherit;font-size:11.5px;font-weight:700;letter-spacing:.03em;cursor:pointer;white-space:nowrap;transition:all .15s">{{ gf.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- feature rows: 4 products + 1 large photo, alternating side -->
+      <sc-for list="{{ featureRows }}" as="fr" hint-placeholder-count="1">
+        <div style="display:grid;grid-template-columns:{{ fr.cols }};gap:clamp(8px,1vw,16px);margin-bottom:clamp(8px,1vw,16px)">
+          <div style="grid-column:{{ fr.photoCol }};grid-row:{{ fr.photoRow }};position:relative;overflow:hidden;background:{{ theme.field }};min-height:220px">
+            <sc-if value="{{ fr.hasPhoto }}" hint-placeholder-val="{{ false }}">
+              <img src="{{ fr.photo }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            </sc-if>
+            <sc-if value="{{ fr.noPhoto }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;border:1px dashed {{ theme.line }};display:flex;align-items:center;justify-content:center;text-align:center;padding:20px">
+                <span style="display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};border:1px solid {{ theme.line }};padding:6px 11px;border-radius:999px">Місце під фото</span>
+              </div>
+            </sc-if>
+          </div>
+          <sc-for list="{{ fr.products }}" as="p" hint-placeholder-count="4">
+            <article style="position:relative">
+              <a href="{{ p.href }}" style="display:block;color:inherit">
+                <div style="position:relative;aspect-ratio:4/5;background:#ffffff;overflow:hidden">
+                  <sc-if value="{{ p.mostWanted }}" hint-placeholder-val="{{ false }}">
+                    <span style="position:absolute;top:12px;left:12px;z-index:5;white-space:nowrap;background:#ffffff;border:1px solid rgba(0,0,0,.08);color:#5b6673;font-size:10px;letter-spacing:.04em;font-weight:700;padding:5px 11px;border-radius:8px">Most Wanted</span>
+                  </sc-if>
+                  <sc-if value="{{ p.comingSoon }}" hint-placeholder-val="{{ false }}">
+                    <span style="position:absolute;top:12px;right:12px;z-index:4;background:{{ theme.fg }};color:{{ theme.bg }};font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:5px 9px;border-radius:999px">{{ p.soonLabel }}</span>
+                  </sc-if>
+                  <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}">
+                    <img src="{{ p.main }}" alt="{{ p.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7%;filter:drop-shadow(0 0 1px rgba(0,0,0,.34)) drop-shadow(0 6px 14px rgba(1,20,50,.12))">
+                  </sc-if>
+                  <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed {{ theme.line }};padding:16px"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};text-align:center">{{ p.name }}</span></div>
+                  </sc-if>
+                  <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;inset:0;z-index:4;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;letter-spacing:.09em;font-size:clamp(12px,1.1vw,15px);color:{{ theme.fg }};border:1.5px solid {{ theme.fg }};padding:6px 13px;background:{{ theme.bg }}">SOLD OUT</span></div>
+                  </sc-if>
+                </div>
+                <div style="font-weight:600;font-size:13.5px;margin-top:11px">{{ p.name }}</div>
+                <div style="font-size:13.5px;margin-top:3px">{{ p.priceFmt }}</div>
+              </a>
+              <div style="display:flex;gap:6px;margin-top:9px">
+                <sc-for list="{{ p.colorDots }}" as="cd" hint-placeholder-count="3">
+                  <button onClick="{{ cd.onClick }}" aria-label="color" style="width:15px;height:15px;border-radius:50%;border:{{ cd.ringW }} solid {{ cd.ring }};background:{{ cd.hex }};padding:0;cursor:pointer"></button>
+                </sc-for>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ hasPlain }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(8px,1vw,16px);margin-top:clamp(8px,1vw,16px)">
+          <sc-for list="{{ plainProducts }}" as="p" hint-placeholder-count="8">
+            <article style="position:relative">
+              <a href="{{ p.href }}" style="display:block;color:inherit">
+                <div style="position:relative;aspect-ratio:4/5;background:#ffffff;overflow:hidden">
+                  <sc-if value="{{ p.mostWanted }}" hint-placeholder-val="{{ false }}">
+                    <span style="position:absolute;top:12px;left:12px;z-index:5;white-space:nowrap;background:#ffffff;border:1px solid rgba(0,0,0,.08);color:#5b6673;font-size:10px;letter-spacing:.04em;font-weight:700;padding:5px 11px;border-radius:8px">Most Wanted</span>
+                  </sc-if>
+                  <sc-if value="{{ p.comingSoon }}" hint-placeholder-val="{{ false }}">
+                    <span style="position:absolute;top:12px;right:12px;z-index:4;background:{{ theme.fg }};color:{{ theme.bg }};font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:5px 9px;border-radius:999px">{{ p.soonLabel }}</span>
+                  </sc-if>
+                  <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}">
+                    <img src="{{ p.main }}" alt="{{ p.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7%;filter:drop-shadow(0 0 1px rgba(0,0,0,.34)) drop-shadow(0 6px 14px rgba(1,20,50,.12))">
+                  </sc-if>
+                  <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed {{ theme.line }};padding:16px"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:{{ theme.muted }};text-align:center">{{ p.name }}</span></div>
+                  </sc-if>
+                  <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;inset:0;z-index:4;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:800;letter-spacing:.09em;font-size:clamp(12px,1.1vw,15px);color:{{ theme.fg }};border:1.5px solid {{ theme.fg }};padding:6px 13px;background:{{ theme.bg }}">SOLD OUT</span></div>
+                  </sc-if>
+                </div>
+                <div style="font-weight:600;font-size:13.5px;margin-top:11px">{{ p.name }}</div>
+                <div style="font-size:13.5px;margin-top:3px">{{ p.priceFmt }}</div>
+              </a>
+              <div style="display:flex;gap:6px;margin-top:9px">
+                <sc-for list="{{ p.colorDots }}" as="cd" hint-placeholder-count="3">
+                  <button onClick="{{ cd.onClick }}" aria-label="color" style="width:15px;height:15px;border-radius:50%;border:{{ cd.ringW }} solid {{ cd.ring }};background:{{ cd.hex }};padding:0;cursor:pointer"></button>
+                </sc-for>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:clamp(48px,8vw,96px) 20px;color:{{ theme.muted }}">
+          <div style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,26px);color:{{ theme.fg }};margin-bottom:8px">{{ t.noResults }}</div>
+          <div style="font-size:13.5px">{{ t.noResultsHint }}</div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- members band (inverse) — pinned via JS transform, footer reveals over it on scroll -->
+  <div ref="{{ pinWrapRef }}" style="position:relative;height:160vh;z-index:0" id="about">
+    <section ref="{{ pinInnerRef }}" style="position:absolute;top:0;left:0;right:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:{{ theme.invBg }};color:{{ theme.invFg }};transition:background-color .5s ease;padding:clamp(16px,4vw,52px);overflow:hidden;will-change:transform">
+      <div style="max-width:1600px;margin:0 auto">
+        <span style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;opacity:.7">BP Members</span>
+        <h3 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(24px,4vw,50px);margin:14px 0 14px">{{ t.joinClub }}</h3>
+        <p style="opacity:.85;margin:0 auto 24px;font-size:14px;max-width:52ch">{{ t.joinDesc }}</p>
+        <a style="display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:1.5px solid currentColor;margin-top:8px" href="Інформація.dc.html#members" style-hover="opacity:.72">{{ t.joinBtn }}</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- footer: slides up over the pinned members band, revealing the giant wordmark -->
+  <footer style="position:relative;z-index:1;margin-top:-60vh;background:{{ theme.bg }};transition:background-color .5s ease;border-radius:28px 28px 0 0;box-shadow:0 -24px 60px rgba(1,10,30,.18);padding:clamp(48px,6vw,72px) clamp(16px,4vw,52px) 0">
+    <div style="max-width:1600px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px">
+      <div style="grid-column:span 2">
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">{{ t.stayInLoop }}</h4>
+        <a href="https://t.me/blurproject_bot?start=subscribe" target="_blank" rel="noopener" style="display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:13px 22px;background:{{ theme.fg }};color:{{ theme.bg }};font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-decoration:none;max-width:340px;box-sizing:border-box" style-hover="opacity:.85"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4Z"/></svg>{{ t.tgSubscribe }}</a>
+        <div style="font-size:12px;color:{{ theme.muted }};margin-top:10px;max-width:340px">{{ t.tgSubscribeNote }}</div>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">Brand</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#members" style="font-size:13px" style-hover="opacity:.6">BP Members</a></li>
+          <li><a href="Інформація.dc.html#members" style="font-size:13px" style-hover="opacity:.6">Blur News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">Support</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#returns" style="font-size:13px" style-hover="opacity:.6">{{ t.returns }}</a></li>
+          <li><a href="Інформація.dc.html#ordertracking" style="font-size:13px" style-hover="opacity:.6">{{ t.orderTracking }}</a></li>
+          <li><a href="Інформація.dc.html#faq" style="font-size:13px" style-hover="opacity:.6">FAQ</a></li>
+          <li><a href="Інформація.dc.html#contact" style="font-size:13px" style-hover="opacity:.6">{{ t.contact }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">{{ t.boringStuff }}</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#legal" style="font-size:13px" style-hover="opacity:.6">{{ t.legalNotice }}</a></li>
+          <li><a href="Інформація.dc.html#privacy" style="font-size:13px" style-hover="opacity:.6">{{ t.privacyPolicy }}</a></li>
+          <li><a href="Інформація.dc.html#terms" style="font-size:13px" style-hover="opacity:.6">{{ t.terms }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="max-width:1600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:34px 0;margin-top:20px">
+      <div style="display:flex;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap">
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700">{{ t.countryLang }}</span>
+        <span>UA</span><span style="opacity:.4">|</span><span>₴ UAH</span><span style="opacity:.4">|</span>
+        <button onClick="{{ toggleLang }}" style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;border:1px solid {{ theme.line }};padding:6px 12px;border-radius:999px;background:none;color:inherit;cursor:pointer">{{ t.langLabel }} ▾</button>
+      </div>
+      <div style="display:flex;gap:12px">
+        <a href="#" aria-label="Instagram" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2m0 1.98c-3.14 0-3.51.01-4.75.07-.9.04-1.38.19-1.7.32-.43.16-.73.36-1.05.68-.32.32-.52.62-.68 1.05-.13.32-.28.8-.32 1.7-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.04.9.19 1.38.32 1.7.16.43.36.73.68 1.05.32.32.62.52 1.05.68.32.13.8.28 1.7.32 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c.9-.04 1.38-.19 1.7-.32.43-.16.73-.36 1.05-.68.32-.32.52-.62.68-1.05.13-.32.28-.8.32-1.7.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.04-.9-.19-1.38-.32-1.7-.16-.43-.36-.73-.68-1.05-.32-.32-.62-.52-1.05-.68-.32-.13-.8-.28-1.7-.32-1.24-.06-1.61-.07-4.75-.07m0 3.37a4.45 4.45 0 110 8.9 4.45 4.45 0 010-8.9m0 7.35a2.9 2.9 0 100-5.8 2.9 2.9 0 000 5.8m5.66-7.55a1.04 1.04 0 11-2.08 0 1.04 1.04 0 012.08 0"></path></svg></a>
+        <a href="#" aria-label="TikTok" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.1v12.4a2.42 2.42 0 11-2.42-2.42c.25 0 .49.04.72.11V9.9a5.6 5.6 0 00-.72-.05 5.52 5.52 0 105.52 5.52V9.01a7.35 7.35 0 004.27 1.37V7.28a4.28 4.28 0 01-3.21-1.46z"></path></svg></a>
+        <a href="#" aria-label="Spotify" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20m4.59 14.44a.62.62 0 01-.86.21c-2.35-1.44-5.3-1.76-8.79-.97a.62.62 0 11-.28-1.22c3.82-.87 7.09-.5 9.72 1.11.3.18.39.57.21.87m1.23-2.73a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.5c3.63-1.09 8.15-.56 11.24 1.34.37.22.48.7.25 1.07m.1-2.85c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 11-.54-1.8c3.54-1.07 9.42-.87 13.14 1.34a.94.94 0 01-.96 1.62"></path></svg></a>
+        <a href="#" aria-label="YouTube" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M23 12s0-3.2-.41-4.74a2.4 2.4 0 00-1.69-1.7C19.36 5.15 12 5.15 12 5.15s-7.36 0-8.9.41a2.4 2.4 0 00-1.69 1.7C1 8.8 1 12 1 12s0 3.2.41 4.74c.23.85.89 1.47 1.69 1.7 1.54.41 8.9.41 8.9.41s7.36 0 8.9-.41a2.4 2.4 0 001.69-1.7C23 15.2 23 12 23 12M9.75 15.02V8.98L15.5 12l-5.75 3.02z"></path></svg></a>
+      </div>
+    </div>
+
+    <div style="padding:0 0 8px;line-height:0"><img src="{{ logo.footer }}" alt="blurproject" style="width:100%;display:block"></div>
+
+    <div style="max-width:1600px;margin:0 auto;padding:22px 0;border-top:1px solid {{ theme.line }};display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ theme.muted }}">
+      <span>© 2026 Blur Project®. All rights reserved.</span>
+      <img src="assets/signature-navy.png" alt="yours" style="height:36px;width:auto;flex:none;display:block">
+      <div style="display:flex;gap:7px">
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">VISA</span>
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">MASTERCARD</span>
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">APPLE PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- mobile menu overlay -->
+  <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:70;background:{{ theme.bg }};color:{{ theme.fg }};padding:clamp(16px,4vw,52px);display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;height:62px">
+        <span style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600">Menu</span>
+        <button onClick="{{ toggleMobile }}" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:none;border:none;color:inherit;cursor:pointer">{{ t.close }}</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:4px;margin-top:34px">
+        <a href="Blur Project.dc.html#shop" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navShop }}</a>
+        <a href="Каталог.dc.html" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navCatalog }}</a>
+        <a href="Blur Project.dc.html#accessories" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navAccessories }}</a>
+        <a href="Профіль.dc.html" onClick="{{ toggleMobile }}" style="font-family:'Archivo Expanded';font-weight:700;font-size:30px;padding:6px 0">{{ t.navAccount }}</a>
+      </nav>
+      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="display:inline-flex;border:1px solid {{ theme.line }};border-radius:999px;padding:2px;position:relative;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">
+          <span style="position:absolute;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:999px;background:{{ theme.fg }};z-index:1;transition:transform .45s ease;transform:{{ langThumb }}"></span>
+          <button onClick="{{ setLangUk }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.uk }};background:none;border:none;cursor:pointer;font:inherit">УКР</button>
+          <button onClick="{{ setLangEn }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.en }};background:none;border:none;cursor:pointer;font:inherit">ENG</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- search overlay -->
+  <div style="position:fixed;top:0;left:0;right:0;z-index:82;background:{{ theme.bg }};border-bottom:1px solid {{ theme.line }};padding:20px clamp(16px,4vw,52px);transform:{{ searchTransform }};transition:transform .4s ease;display:flex;gap:14px;align-items:center">
+    <input type="search" value="{{ searchValue }}" onChange="{{ setSearchValue }}" onKeyDown="{{ onSearchKey }}" placeholder="{{ t.searchPh }}" aria-label="Search" style="flex:1;background:none;border:none;color:{{ theme.fg }};font-size:22px;font-family:'Archivo Expanded';font-weight:600;outline:none">
+    <button onClick="{{ closeSearch }}" style="font-size:12px;background:none;border:none;color:inherit;cursor:pointer">✕</button>
+  </div>
+
+  <!-- cart scrim + drawer -->
+  <div onClick="{{ closeCart }}" style="position:fixed;inset:0;z-index:80;background:rgba(1,10,30,.5);opacity:{{ cartScrimOpacity }};visibility:{{ cartVisibility }};transition:opacity .35s ease"></div>
+  <aside aria-label="Cart" style="position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(400px,100%);background:{{ theme.bg }};color:{{ theme.fg }};transform:{{ cartTransform }};transition:transform .45s ease;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,4vw,52px);border-bottom:1px solid {{ theme.line }}">
+      <h3 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0">{{ t.cart }} ({{ cartCount }})</h3>
+      <button onClick="{{ closeCart }}" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:none;border:none;color:inherit;cursor:pointer">{{ t.close }}</button>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:8px clamp(16px,4vw,52px)">
+      <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:60px 0;text-align:center;color:{{ theme.muted }};font-size:14px">{{ t.cartEmpty }}</div>
+      </sc-if>
+      <sc-for list="{{ cartItems }}" as="ci" hint-placeholder-count="0">
+        <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid {{ theme.line }}">
+          <img src="{{ ci.img }}" alt="" style="width:64px;height:82px;object-fit:cover;background:{{ theme.field }}">
+          <div style="flex:1;font-size:13px">
+            <div style="font-weight:600">{{ ci.name }}</div>
+            <div style="color:{{ theme.muted }};font-size:12px;margin-top:3px">{{ ci.color }} · {{ ci.size }}</div>
+          </div>
+          <div style="font-weight:600;font-size:13px">{{ ci.price }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding:20px clamp(16px,4vw,52px);border-top:1px solid {{ theme.line }}">
+      <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px"><span>{{ t.subtotal }}</span><span>{{ cartTotal }}</span></div>
+      <a href="Оформлення.dc.html" style="width:100%;box-sizing:border-box;justify-content:center;background:{{ theme.fg }};color:{{ theme.bg }};border:1.5px solid {{ theme.fg }};padding:16px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none">{{ t.checkout }}</a>
+    </div>
+  </aside>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TEXT = {
+  tgSubscribe: ['Підписатись у Telegram', 'Subscribe on Telegram'],
+  tgSubscribeNote: ['Новини про дропи приходитимуть у бот @blurproject_bot', 'Drop news arrives via @blurproject_bot'],
+  navShop: ['Магазин', 'Shop'],
+  navCatalog: ['Каталог', 'Catalog'],
+  navAccessories: ['Аксесуари', 'Accessories'],
+  navBrand: ['Бренд', 'About'],
+  navAccount: ['Акаунт', 'Account'],
+  megaCategories: ['Категорії', 'Categories'],
+  megaByColor: ['За кольором', 'By color'],
+  search: ['Пошук', 'Search'],
+  cart: ['Кошик', 'Cart'],
+  shopDrop: ['Дивитись дроп', 'Shop the drop'],
+  aboutBrand: ['Про бренд', 'About'],
+  shopNow: ['До магазину', 'Shop Now'],
+  theDrop: ['Дроп', 'The Drop'],
+  viewAll: ['Всі товари', 'View all'],
+  quickAdd: ['+ Додати', '+ Quick Add'],
+  filledAdmin: ['Заповнюється через адмін', 'Filled via admin'],
+  filledAdminAlt: ['Наповнюється через адмін', 'Managed via admin'],
+  comingSoon: ['Незабаром', 'Coming soon'],
+  photoAdmin: ['Фото та товари додаються через адмін', 'Photo & products added via admin'],
+  catalogAdmin: ['Каталог аксесуарів — наповнюється через адмін', 'Accessories catalog — filled via admin'],
+  joinClub: ['Приєднуйся до клубу', 'Join the club'],
+  joinDesc: ['Ранній доступ до дропів, закриті превʼю лукбуків і бонуси клубу.', 'Early access to drops, private lookbook previews and club perks.'],
+  joinBtn: ['Приєднатись', 'Join Now'],
+  newsTitle: ['Новини та дропи', 'News & drops'],
+  newsDesc: ['Нові дропи, колаборації та бекстейдж зйомок. Підпишись, щоб дізнаватися першим.', 'New drops, collabs and behind-the-scenes from our shoots. Subscribe to hear first.'],
+  stayInLoop: ["Будь на зв'язку", 'Stay in the loop'],
+  subscribeOffer: ['Підпишись на розсилку й отримай −10%', 'Sign up to our emails and get 10% off'],
+  subscribeBtn: ['Підписатись', 'Subscribe'],
+  selectPrefs: ['Обери вподобання:', 'Select your preferences:'],
+  consent: ['Я погоджуюсь отримувати контент від Blur Project електронною поштою та прийняв(-ла)', 'I agree to receive content from Blur Project via email and have read and accept the'],
+  privacyPolicy: ['Політику приватності', 'Privacy Policy'],
+  careers: ["Кар'єра", 'Careers'],
+  returns: ['Повернення', 'Returns'],
+  orderTracking: ['Відстеження замовлення', 'Order Tracking'],
+  contact: ['Контакти', 'Contact'],
+  boringStuff: ['Формальності', 'Boring stuff'],
+  legalNotice: ['Правова інформація', 'Legal Notice'],
+  terms: ['Умови використання', 'Terms and Conditions'],
+  countryLang: ['Країна та мова', 'Country & Language'],
+  catalogTitle: ['Каталог товарів', 'Product Catalog'],
+  sortBy: ['Сортувати за', 'Sort by'],
+  sortFeatured: ['популярністю', 'featured'],
+  catAll: ['Всі', 'View All'],
+  catTshirts: ['Футболки', 'T-shirts'],
+  catShirtsPolos: ['Сорочки та поло', 'Shirts & Polos'],
+  catHoodies: ['Худі та світшоти', 'Hoodies & Sweatshirts'],
+  catKnitwear: ['Трикотаж', 'Knitwear'],
+  catWomens: ["Жіноча колекція", "Women's Exclusive"],
+  catShorts: ['Шорти', 'Shorts'],
+  catPants: ['Штани', 'Pants'],
+  catSwim: ['Плавки', 'Swimwear'],
+  catJeans: ['Джинси', 'Jeans'],
+  catAccessories: ['Аксесуари', 'Accessories'],
+  productNamePh: ['Назва товару', 'Product name'],
+  newDropTag: ['Скоро', 'Soon'],
+  newDrop: ['Новий дроп', 'New Drop'],
+  awaitDrop: ['Очікуйте новий дроп', 'New drop — coming soon'],
+  awaitShort: ['Очікуйте', 'Coming soon'],
+  close: ['Закрити ✕', 'Close ✕'],
+  cartEmpty: ['Кошик порожній', 'Your cart is empty'],
+  subtotal: ['Разом', 'Subtotal'],
+  checkout: ['Оформити замовлення', 'Checkout'],
+  searchPh: ['Пошук товарів…', 'Search products…'],
+  searchProducts: ['Пошук за назвою…', 'Search by name…'],
+  noResults: ['Нічого не знайдено', 'Nothing found'],
+  noResultsHint: ['Спробуйте інший запит або фільтр.', 'Try another query or filter.'],
+  genderLabel: ['Стать', 'Gender'],
+};
+
+const ANNOUNCE = [
+  ['Безкоштовна доставка від ₴2500 по Україні', 'Free shipping on orders over ₴2500'],
+  ['Tennis Club — SS26 у продажу', 'Tennis Club — SS26 out now'],
+  ['Blur Project® — зроблено в Україні', 'Blur Project® — made in Ukraine'],
+];
+
+const THEME_LIGHT = { bg: '#ffffff', fg: '#012D6A', line: 'rgba(1,45,106,.14)', muted: 'rgba(1,45,106,.52)', field: 'rgba(0,0,0,.03)', invBg: '#012D6A', invFg: '#ffffff' };
+const THEME_NAVY = { bg: '#012D6A', fg: '#ffffff', line: 'rgba(255,255,255,.20)', muted: 'rgba(255,255,255,.58)', field: 'rgba(255,255,255,.07)', invBg: '#ffffff', invFg: '#012D6A' };
+
+class Component extends DCLogic {
+  state = {
+    lang: (function(){ try { return localStorage.getItem('bp_lang') || 'en'; } catch (e) { return 'en'; } })(),
+    isMobile: false,
+    mobileOpen: false,
+    megaOpen: false,
+    searchOpen: false,
+    searchValue: '',
+    cartOpen: false,
+    cart: [],
+    wish: {},
+    qaddOpen: null,
+    hoverId: null,
+    catalogCat: 'all',
+    catalogGender: 'all',
+    catalogSearch: '',
+    cardColors: {},
+    catalogPage: 1,
+    announceIndex: 0,
+    newsletterValue: '',
+    storeProducts: null,
+    storeAnnounce: null,
+    storeImages: null,
+    storeNewDrop: null,
+    storeCatalog: null,
+  };
+
+  _pullSite() {
+    try {
+      const cached = sessionStorage.getItem('bp_site_ts');
+      if (cached && Date.now() - Number(cached) < 60000) return;
+    } catch (e) {}
+    fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'getSite' }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.data) return;
+        const keys = Object.keys(d.data);
+        keys.forEach(k => { try { localStorage.setItem(k, JSON.stringify(d.data[k])); } catch (e) {} });
+        try { sessionStorage.setItem('bp_site_ts', String(Date.now())); } catch (e) {}
+        if (keys.length && this._loadStore) this._loadStore();
+      }).catch(() => {});
+  }
+
+  componentDidMount() {
+    this._pullSite();
+    this._loadStore();
+    try { const _q = new URLSearchParams(location.search).get('q'); if (_q) this.setState({ catalogSearch: _q }); } catch (e) {}
+    this._onStorage = () => this._loadStore();
+    window.addEventListener('storage', this._onStorage);
+    const check = () => this.setState({ isMobile: window.innerWidth <= 768 });
+    check();
+    window.addEventListener('resize', check);
+    this._resize = check;
+    this._interval = setInterval(() => {
+      this.setState(s => ({ announceIndex: (s.announceIndex + 1) % ANNOUNCE.length }));
+    }, 3800);
+
+    // JS-driven "pin then reveal" for the members band -> footer transition.
+    // Avoids relying on CSS position:sticky, which can misbehave inside a
+    // transformed/scaled ancestor (common in embedded preview frames).
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = null;
+        if (!this._pinWrap || !this._pinInner) return;
+        const wrapRect = this._pinWrap.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const extra = wrapRect.height - vh; // scrollable "reveal" range
+        let offset = 0;
+        if (extra > 0) {
+          offset = Math.min(Math.max(-wrapRect.top, 0), extra);
+        }
+        this._pinInner.style.transform = 'translateY(' + offset + 'px)';
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    this._onScroll();
+  }
+
+  componentWillUnmount() {
+    if (this._onStorage) window.removeEventListener('storage', this._onStorage);
+    if (this._resize) window.removeEventListener('resize', this._resize);
+    if (this._interval) clearInterval(this._interval);
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll);
+      window.removeEventListener('resize', this._onScroll);
+    }
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  _loadStore() {
+    try {
+      const p = localStorage.getItem('bp_products');
+      const a = localStorage.getItem('bp_announce');
+      const img = localStorage.getItem('bp_images');
+      const nd = localStorage.getItem('bp_newdrop');
+      const cat = localStorage.getItem('bp_catalog');
+      let prods = p ? JSON.parse(p) : null;
+      if (prods) {
+        const fix = (v) => (typeof v === 'string' && /assets\/(img(7|8|9|10|11|12)|products\/(hoodie-[a-z]+-(front|back)|bracelet-1))\.jpg$/.test(v)) ? v.replace('.jpg', '.png') : v;
+        const migr = prods.map(pr => ({ ...pr, mainImg: fix(pr.mainImg), altImg: fix(pr.altImg) }));
+        if (JSON.stringify(migr) !== JSON.stringify(prods)) { prods = migr; try { localStorage.setItem('bp_products', JSON.stringify(migr)); } catch (e) {} }
+      }
+      // products prepared in code: shown on the site even before the admin has saved them
+      const _hd = (c, n) => ({ id: 'hoodie-tennis-' + c, nameUk: 'Blur Project Hoodie «Tennis» ' + n, nameEn: 'Blur Project Hoodie “Tennis” ' + n, price: '3550', category: 'sweaters', gender: 'unisex', colors: [c], mainImg: 'assets/products/hoodie-' + c + '-front.png', altImg: 'assets/products/hoodie-' + c + '-back.png', badge: true, comingSoon: false, soldOut: false, mostWanted: false, descUk: 'Італійський трикотаж\nВисокоякісний друк\nПомірний оверсайз', descEn: 'Italian knit fabric\nHigh-quality print\nRelaxed oversized fit' });
+      const _SEED = [
+        { id: 'bp-bracelet', nameUk: 'Браслет BP Silver', nameEn: 'BP Silver Bracelet', price: '4200', category: 'accessories', gender: 'unisex', colors: [], mainImg: 'assets/products/bracelet-1.png', altImg: 'assets/products/bracelet-2.jpg', badge: false, comingSoon: false, soldOut: false, mostWanted: false, sizes: ['M', 'L'], descUk: 'Браслет зі срібла 925 проби з підвісками-ініціалами B і P.\n\nРозміри: M, L.', descEn: '925 sterling silver bracelet with B and P initial charms.\n\nSizes: M, L.' },
+        _hd('navy', 'Navy'), _hd('black', 'Black'), _hd('white', 'White'),
+      ];
+      if (prods) { if (!_SEED.some(x => prods.some(q => q.id === x.id))) prods = [...prods, ..._SEED]; this._seedExtra = []; } else { this._seedExtra = _SEED; }
+      this.setState({
+        storeProducts: prods,
+        storeAnnounce: a ? JSON.parse(a) : null,
+        storeImages: img ? JSON.parse(img) : null,
+        cart: (() => { try { const c = localStorage.getItem('bp_cart'); return c ? JSON.parse(c) : []; } catch (e) { return []; } })(),
+        storeNewDrop: nd ? JSON.parse(nd) : null,
+        storeCatalog: cat ? JSON.parse(cat) : null,
+      });
+    } catch(e) {}
+  }
+  L(key) {
+    const pair = TEXT[key];
+    if (!pair) return '';
+    return this.state.lang === 'uk' ? pair[0] : pair[1];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const theme = THEME_LIGHT;
+    const t = {};
+    Object.keys(TEXT).forEach(k => { t[k] = this.L(k); });
+    t.langLabel = s.lang === 'uk' ? 'Українська' : 'English';
+
+    const announceItems = (s.storeAnnounce || ANNOUNCE).map((pair, i) => ({
+      text: s.lang === 'uk' ? pair[0] : pair[1],
+      on: i === s.announceIndex ? 1 : 0,
+    }));
+    const _annT = (s.storeAnnounce || ANNOUNCE).map(p => s.lang === 'uk' ? p[0] : p[1]);
+    const _loop = []; for (let i = 0; i < 8; i++) _loop.push(_annT[i % _annT.length]);
+    const marqueeStrip = [..._loop, ..._loop].map((text, i) => ({ id: i, text }));
+
+    const marqueeWords = [
+      { text: 'blurproject', reg: true },
+      { text: 'tennis club', reg: false },
+      { text: 'ss26', reg: false },
+    ];
+    const marqueeBase = [];
+    for (let i = 0; i < 12; i++) marqueeBase.push(marqueeWords[i % marqueeWords.length]);
+    const marqueeItems = [...marqueeBase, ...marqueeBase];
+
+    const rawProds = s.storeProducts || [
+      { id: 'navy', nameUk: 'Tennis Tee Navy', nameEn: 'Tennis Tee Navy', price: '2500', category: 'tshirts', gender: 'unisex', colors: ['navy'], defaultColor: 'navy', variants: { navy:{main:'assets/img7.png',alt:'assets/img8.png'} }, mainImg: 'assets/img7.png', altImg: 'assets/img8.png', badge: true, comingSoon: false, soldOut: false, mostWanted: true },
+      { id: 'white', nameUk: 'Tennis Tee White', nameEn: 'Tennis Tee White', price: '2500', category: 'tshirts', gender: 'unisex', colors: ['white'], defaultColor: 'white', variants: { white:{main:'assets/img9.png',alt:'assets/img10.png'} }, mainImg: 'assets/img9.png', altImg: 'assets/img10.png', badge: false, comingSoon: false, soldOut: false, mostWanted: false },
+      { id: 'black', nameUk: 'Tennis Tee Black', nameEn: 'Tennis Tee Black', price: '2500', category: 'tshirts', gender: 'unisex', colors: ['black'], defaultColor: 'black', variants: { black:{main:'assets/img11.png',alt:'assets/img12.png'} }, mainImg: 'assets/img11.png', altImg: 'assets/img12.png', badge: false, comingSoon: false, soldOut: false, mostWanted: false },
+    ];
+    const rawAll = s.storeProducts ? rawProds : [...rawProds, ...(this._seedExtra || [])];
+    const productDefs = rawAll.map(p => ({ id: p.id, name: s.lang === 'uk' ? p.nameUk : p.nameEn, main: p.mainImg, alt: p.altImg, badge: p.badge, comingSoon: p.comingSoon || false }));
+    const products = productDefs.map(p => {
+      const hovered = s.hoverId === p.id;
+      const wished = !!s.wish[p.id];
+      const qaddOpen = s.qaddOpen === p.id;
+      const shadow = (active) => active ? `0 0 0 1.5px ${theme.bg}, 0 0 0 3px ${theme.fg}` : 'none';
+      return {
+        ...p,
+        mainOpacity: hovered ? 0 : 1,
+        altOpacity: hovered ? 1 : 0,
+        qaddOpacity: hovered && !s.isMobile ? 1 : 0,
+        qaddOpen,
+        wishFill: wished ? 'currentColor' : 'none',
+        swNavy: shadow(p.id === 'navy'),
+        swWhite: shadow(p.id === 'white'),
+        swBlack: shadow(p.id === 'black'),
+        onHover: () => this.setState({ hoverId: p.id }),
+        onUnhover: () => this.setState({ hoverId: null }),
+        toggleWish: () => this.setState(st => ({ wish: { ...st.wish, [p.id]: !st.wish[p.id] } })),
+        openQadd: () => this.setState({ qaddOpen: p.id }),
+      };
+    });
+
+    const emptyShop = Array.from({ length: 6 }, (_, i) => ({ id: 'es' + i }));
+    const emptyAcc = Array.from({ length: 4 }, (_, i) => ({ id: 'ea' + i }));
+
+    // ── filters ──
+    const CAT_LABELS = { all:['Всі','All'], tshirts:['Футболки','T-shirts'], pants:['Штани','Pants'], totes:['Шопери','Totes'], caps:['Кепки','Caps'], accessories:['Аксесуари','Accessories'], sweaters:['Кофти','Sweaters'], ziphoodies:['Зіп худі','Zip hoodies'], hoodies:['Худі','Hoodies'], jerseys:['Джерсі','Jerseys'], shorts:['Шорти','Shorts'] };
+    const GENDER_LABELS = { all:['Усі','All'], men:['Чоловіче','Men'], women:['Жіноче','Women'], unisex:['Унісекс','Unisex'] };
+    const lx = (pair) => s.lang === 'uk' ? pair[0] : pair[1];
+    const catCategories = Object.keys(CAT_LABELS).map(id => {
+      const active = s.catalogCat === id;
+      return { id, label: lx(CAT_LABELS[id]), weight: active?700:400, color: active?theme.fg:theme.muted, underline: active?'underline':'none', onClick: () => this.setState({ catalogCat: id }) };
+    });
+    const genderFilters = Object.keys(GENDER_LABELS).map(id => {
+      const active = s.catalogGender === id;
+      return { id, label: lx(GENDER_LABELS[id]), bg: active?theme.fg:'transparent', color: active?theme.bg:theme.fg, border: active?theme.fg:theme.line, onClick: () => this.setState({ catalogGender: id }) };
+    });
+
+    const catImg = (id) => (s.storeCatalog && s.storeCatalog[id]) || '';
+    const COLOR_HEX = { navy:'#012D6A', blue:'#5b8fd0', white:'#ffffff', cream:'#f3ece0', beige:'#e0d3ba', grey:'#9aa2ad', black:'#141414', brown:'#7c5a3a', pink:'#f4a9c0', red:'#cf3a3a', orange:'#e5813a', yellow:'#efc63f', green:'#3f7d55', purple:'#7b5cc4' };
+    const q = (s.catalogSearch || '').trim().toLowerCase();
+    const setCardColor = (id, color) => this.setState(st => ({ cardColors: { ...(st.cardColors || {}), [id]: color } }));
+    const gridAll = rawAll.map(p => {
+      const colors = p.colors || [];
+      const variants = p.variants || {};
+      const activeColor = (s.cardColors && s.cardColors[p.id]) || p.defaultColor || colors[0] || null;
+      const v = (activeColor && variants[activeColor]) || null;
+      const main = (v && v.main) || p.mainImg;
+      return {
+        id: p.id,
+        name: s.lang==='uk' ? (p.nameUk||p.nameEn) : (p.nameEn||p.nameUk),
+        category: p.category || 'tshirts',
+        gender: p.gender || 'unisex',
+        main, hasImg: !!main, noImg: !main,
+        priceFmt: '₴' + String(Number(p.price)||2500).replace(/\B(?=(\d{3})+(?!\d))/g,' '),
+        colorDots: colors.map(c => ({
+          hex: COLOR_HEX[c] || '#cccccc',
+          ring: c === activeColor ? '#012D6A' : 'rgba(1,45,106,.2)',
+          ringW: c === activeColor ? '2px' : '1px',
+          onClick: (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } setCardColor(p.id, c); },
+        })),
+        badge: !!p.badge, comingSoon: !!p.comingSoon, soldOut: !!p.soldOut, mostWanted: !!p.mostWanted,
+        soonLabel: s.lang==='uk'?'Скоро буде':'Coming soon',
+        href: 'Товар.dc.html?id=' + p.id,
+        _k: ((p.nameUk||'')+' '+(p.nameEn||'')).toLowerCase(),
+      };
+    });
+    let gridProducts = gridAll.filter(p =>
+      (s.catalogCat==='all' || p.category===s.catalogCat) &&
+      (s.catalogGender==='all' || p.gender===s.catalogGender) &&
+      (!q || p._k.includes(q))
+    );
+    gridProducts = gridProducts.map((p,i)=>({p,i})).sort((a,b)=>(b.p.mostWanted?1:0)-(a.p.mostWanted?1:0)||a.i-b.i).map(x=>x.p);
+
+    // feature rows: up to 4 collection photos, each paired with next 4 products, alternating side
+    const featureRows = [];
+    let _cur = 0;
+    for (let i = 0; i < 4; i++) {
+      const chunk = gridProducts.slice(_cur, _cur+4);
+      if (chunk.length === 0) break;
+      _cur += chunk.length;
+      const photo = catImg('fg'+i+'_photo') || ['assets/lb/02.jpg','assets/lb/05.jpg','assets/lb/08.jpg','assets/lb/11.jpg'][i];
+      const right = (featureRows.length % 2) === 0;
+      featureRows.push({
+        id: 'fr'+i, photo, hasPhoto: !!photo, noPhoto: !photo, products: chunk,
+        cols: s.isMobile ? '1fr 1fr' : (right ? '1fr 1fr 1.9fr' : '1.9fr 1fr 1fr'),
+        photoCol: s.isMobile ? '1 / 3' : (right ? '3' : '1'),
+        photoRow: s.isMobile ? 'auto' : '1 / 3',
+      });
+    }
+    const plainProducts = gridProducts.slice(_cur);
+    const hasFeature = featureRows.length > 0;
+    const hasPlain = plainProducts.length > 0;
+    const noResults = gridProducts.length === 0;
+
+    const newDropItems = Array.from({ length: 4 }, (_, i) => ({ id: 'nd' + i }));
+    const ndCfg = s.storeNewDrop;
+    const showNewDrop = ndCfg ? ndCfg.visible !== false : true;
+    const ndTitle = ndCfg ? (s.lang === 'uk' ? ndCfg.titleUk : ndCfg.titleEn) : (s.lang === 'uk' ? 'Очікуйте новий дроп' : 'New drop — coming soon');
+    const ndEyebrow = ndCfg ? (s.lang === 'uk' ? ndCfg.eyebrowUk : ndCfg.eyebrowEn) : (s.lang === 'uk' ? 'Новий дроп' : 'New Drop');
+    const pages = [1, 2, 3].map(n => ({
+      num: n,
+      weight: n === s.catalogPage ? 700 : 400,
+      color: n === s.catalogPage ? theme.fg : theme.muted,
+      bar: n === s.catalogPage ? theme.fg : 'transparent',
+      onClick: () => this.setState({ catalogPage: n }),
+    }));
+
+    const cartItems = s.cart.map((ci, i) => ({ ...ci, id: i }));
+    const cartTotalNum = s.cart.reduce((sum, i) => sum + i.num, 0);
+
+    return {
+      theme: {
+        ...theme,
+        hdrBg: theme.bg,
+        hdrLine: theme.line,
+      },
+      t,
+      isMobile: s.isMobile,
+      megaOpen: s.megaOpen,
+      openMega: () => !s.isMobile && this.setState({ megaOpen: true }),
+      closeMega: () => this.setState({ megaOpen: false }),
+      mobileOpen: s.mobileOpen,
+      toggleMobile: () => this.setState(st => ({ mobileOpen: !st.mobileOpen })),
+      logo: {
+        header: (s.storeImages && s.storeImages.logoHeader) || 'assets/img2.png',
+        footer: (s.storeImages && s.storeImages.logoFooter) || 'assets/img14.png',
+      },
+      wishFillHeader: Object.values(s.wish).some(Boolean) ? 'currentColor' : 'none',
+      pinWrapRef: (el) => { this._pinWrap = el; },
+      pinInnerRef: (el) => { this._pinInner = el; },
+      langThumb: s.lang === 'uk' ? 'translateX(0)' : 'translateX(100%)',
+      langBtnColor: {
+        uk: s.lang === 'uk' ? theme.invFg : theme.muted,
+        en: s.lang === 'en' ? theme.invFg : theme.muted,
+      },
+      setLangUk: () => { try { localStorage.setItem('bp_lang', 'uk'); } catch (e) {} this.setState({ lang: 'uk' }); },
+      setLangEn: () => { try { localStorage.setItem('bp_lang', 'en'); } catch (e) {} this.setState({ lang: 'en' }); },
+      openSearch: () => this.setState({ searchOpen: true }),
+      closeSearch: () => this.setState({ searchOpen: false }),
+      searchTransform: s.searchOpen ? 'translateY(0)' : 'translateY(-100%)',
+      searchValue: s.searchValue,
+      setSearchValue: (e) => this.setState({ searchValue: e.target.value }),
+      onSearchKey: (e) => { if (e.key === 'Enter') this.setState({ catalogSearch: this.state.searchValue, searchOpen: false }); },
+      announceItems,
+      marqueeStrip,
+      marqueeItems,
+      products,
+      emptyShop,
+      emptyAcc,
+      catCategories,
+      genderFilters,
+      catalogSearch: s.catalogSearch,
+      setCatalogSearch: (e) => this.setState({ catalogSearch: e.target.value }),
+      featureRows,
+      hasFeature,
+      plainProducts,
+      hasPlain,
+      noResults,
+      newDropItems,
+      showNewDrop,
+      ndTitle,
+      ndEyebrow,
+      cartCount: s.cart.length,
+      hasCart: s.cart.length > 0,
+      openCart: () => this.setState({ cartOpen: true }),
+      closeCart: () => this.setState({ cartOpen: false }),
+      cartOpen: s.cartOpen,
+      cartTransform: s.cartOpen ? 'translateX(0)' : 'translateX(100%)',
+      cartScrimOpacity: s.cartOpen ? 1 : 0,
+      cartVisibility: s.cartOpen ? 'visible' : 'hidden',
+      cartEmpty: s.cart.length === 0,
+      cartItems,
+      cartTotal: '₴' + cartTotalNum.toLocaleString('uk-UA'),
+      toggleLang: () => this.setState(st => { const nl = st.lang === 'uk' ? 'en' : 'uk'; try { localStorage.setItem('bp_lang', nl); } catch (e) {} return { lang: nl }; }),
+      newsletterValue: s.newsletterValue,
+      setNewsletterValue: (e) => this.setState({ newsletterValue: e.target.value }),
+      submitNewsletter: (e) => {
+        e.preventDefault();
+        this.setState({ newsletterValue: s.lang === 'uk' ? 'Дякуємо ✓' : 'Thanks ✓' });
+      },
+    };
+  }
+
+  addToCart(p, size) {
+    const num = Number(p.price) || 2500;
+    const item = { id: p.id, name: p.name, color: p.id, size, price: '₴' + String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), num, img: p.main };
+    this.setState(st => { const cart = [...st.cart, item]; this._saveCart(cart); return { cart, qaddOpen: null, cartOpen: true }; });
+  }
+  _saveCart(cart) { try { localStorage.setItem('bp_cart', JSON.stringify(cart)); } catch (e) {} }
+}
+
+</script>
+</body>
+</html>

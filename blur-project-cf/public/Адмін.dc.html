@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- bp-meta -->
+<title>Адмін — Blur Project®</title>
+<meta name="description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#012D6A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blur Project®">
+<meta property="og:title" content="Адмін — Blur Project®">
+<meta property="og:description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<meta property="og:image" content="https://blurproject-ua.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<!-- /bp-meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..800&family=Archivo+Expanded:wght@700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:#012D6A;color:#fff}
+</style>
+</helmet>
+
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
+  <div style="height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f6fa;font-size:14px;color:#012D6A">
+    <form onSubmit="{{ adminLogin }}" style="background:#fff;border-radius:14px;padding:36px 32px;width:min(92vw,340px);box-shadow:0 10px 40px rgba(1,45,106,.12);display:flex;flex-direction:column;gap:14px">
+      <div style="font-family:'Archivo Expanded','Archivo',system-ui,sans-serif;font-weight:800;font-size:16px">Blur Project® — Адмін</div>
+      <input type="password" placeholder="Пароль" value="{{ loginPass }}" onChange="{{ setLoginPass }}" style="padding:12px 14px;border:1.5px solid rgba(1,45,106,.16);border-radius:9px;font:inherit;font-size:14px;outline:none">
+      <button type="submit" style="padding:12px 0;background:#012D6A;color:#fff;border:none;border-radius:9px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer">Увійти</button>
+      <sc-if value="{{ hasLoginError }}" hint-placeholder-val="{{ false }}">
+        <div style="color:#b33;font-size:12.5px">{{ loginError }}</div>
+      </sc-if>
+    </form>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;height:100vh;overflow:hidden;font-size:14px;color:#012D6A">
+
+  <!-- SIDEBAR -->
+  <aside style="width:228px;flex:none;background:#012D6A;color:#fff;display:flex;flex-direction:column;overflow-y:auto">
+    <div style="padding:26px 22px 18px;border-bottom:1px solid rgba(255,255,255,.11)">
+      <div style="font-family:'Archivo Expanded';font-weight:800;font-size:14px;letter-spacing:-.01em">Blur Project®</div>
+      <div style="font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.42;margin-top:4px">Адмін панель</div>
+    </div>
+    <nav style="padding:10px 10px;flex:1;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ navItems }}" as="nav" hint-placeholder-count="6">
+        <button onClick="{{ nav.onClick }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:9px;border:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:#fff;background:{{ nav.bg }};transition:background .15s">
+          <span style="font-size:16px;line-height:1">{{ nav.icon }}</span><span>{{ nav.label }}</span>
+        </button>
+      </sc-for>
+    </nav>
+    <div style="padding:16px 22px 20px;border-top:1px solid rgba(255,255,255,.11);display:flex;flex-direction:column;gap:8px">
+      <a href="Blur Project.dc.html" style="font-size:12px;opacity:.5;display:flex;align-items:center;gap:6px;transition:opacity .15s" style-hover="opacity:1">← Головна</a>
+      <a href="Каталог.dc.html" style="font-size:12px;opacity:.5;display:flex;align-items:center;gap:6px;transition:opacity .15s" style-hover="opacity:1">← Каталог</a>
+      <a href="Лукбук.dc.html" style="font-size:12px;opacity:.5;display:flex;align-items:center;gap:6px;transition:opacity .15s" style-hover="opacity:1">← Лукбук</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main style="flex:1;overflow-y:auto;background:#eef2f8;display:flex;flex-direction:column;min-width:0">
+
+    <!-- topbar -->
+    <div style="position:sticky;top:0;z-index:10;background:#eef2f8;border-bottom:1px solid rgba(1,45,106,.1);padding:0 clamp(20px,3vw,48px);height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <h1 style="margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em">{{ sectionTitle }}</h1>
+      <span style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.35;font-weight:700">v1.0</span>
+    </div>
+
+    <!-- ── PRODUCTS ── -->
+    <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <button onClick="{{ addProduct }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#012D6A;color:#fff;border:none;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.03em;margin-bottom:24px;transition:opacity .15s" style-hover="opacity:.82">+ Додати товар</button>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px">
+          <sc-for list="{{ products }}" as="p" hint-placeholder-count="3">
+            <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 14px rgba(1,45,106,.07);display:flex;flex-direction:column">
+              <div style="position:relative;aspect-ratio:3/4;background:#dde4f0;overflow:hidden">
+                <sc-if value="{{ p.mainImg }}" hint-placeholder-val="{{ false }}">
+                  <img src="{{ p.mainImg }}" alt="{{ p.nameUk }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                </sc-if>
+                <sc-if value="{{ p.noMainImg }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(1,45,106,.32)">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+                    <span style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Немає фото</span>
+                  </div>
+                </sc-if>
+                <div style="position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px">
+                  <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}">
+                    <span style="background:#012D6A;color:#fff;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:4px">New</span>
+                  </sc-if>
+                  <sc-if value="{{ p.comingSoon }}" hint-placeholder-val="{{ false }}">
+                    <span style="background:#f59e0b;color:#fff;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:4px">Скоро</span>
+                  </sc-if>
+                </div>
+              </div>
+              <div style="padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px">
+                <div>
+                  <div style="font-weight:700;font-size:14px;line-height:1.25">{{ p.nameUk }}</div>
+                  <div style="font-size:12px;color:rgba(1,45,106,.45);margin-top:2px">{{ p.nameEn }}</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-weight:800;font-size:15px">₴{{ p.price }}</span>
+                  <span style="font-size:10.5px;background:rgba(1,45,106,.07);color:rgba(1,45,106,.55);padding:3px 9px;border-radius:999px;font-weight:700">{{ p.category }}</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:2px">
+                  <button onClick="{{ p.onEdit }}" style="flex:1;padding:9px;background:#012D6A;color:#fff;border:none;border-radius:8px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:opacity .15s" style-hover="opacity:.82">Редагувати</button>
+                  <button onClick="{{ p.onDelete }}" style="width:38px;padding:9px;background:rgba(239,68,68,.07);color:#ef4444;border:1px solid rgba(239,68,68,.18);border-radius:8px;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s" style-hover="background:rgba(239,68,68,.15)">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── IMAGES ── -->
+    <sc-if value="{{ isImages }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <p style="margin:0 0 28px;color:rgba(1,45,106,.55);font-size:13.5px">Натисніть кнопку «Замінити» або завантажте новий файл.</p>
+        <div style="display:flex;flex-direction:column;gap:32px">
+          <div>
+            <h3 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 16px;color:rgba(1,45,106,.45)">Логотипи</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+              <sc-for list="{{ imageSlots }}" as="slot" hint-placeholder-count="2">
+                <div style="background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px rgba(1,45,106,.07)">
+                  <div style="padding:13px 16px;background:rgba(1,45,106,.04);border-bottom:1px solid rgba(1,45,106,.08)">
+                    <span style="font-size:12.5px;font-weight:700;color:rgba(1,45,106,.6)">{{ slot.label }}</span>
+                  </div>
+                  <div style="padding:20px">
+                    <div style="background:#eef2f8;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:18px;min-height:80px;margin-bottom:14px">
+                      <sc-if value="{{ slot.src }}" hint-placeholder-val="{{ false }}">
+                        <img src="{{ slot.src }}" alt="{{ slot.label }}" style="max-height:64px;max-width:100%;object-fit:contain;display:block">
+                      </sc-if>
+                    </div>
+                    <label style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;background:#012D6A;color:#fff;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:700;letter-spacing:.03em;transition:opacity .15s" style-hover="opacity:.82">
+                      <input type="file" accept="image/*" onChange="{{ slot.upload }}" style="display:none">
+                      Завантажити нове фото
+                    </label>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 16px;color:rgba(1,45,106,.45)">Банери головної сторінки</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+              <sc-for list="{{ bannerSlots }}" as="bs" hint-placeholder-count="4">
+                <div style="background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 2px 10px rgba(1,45,106,.07)">
+                  <div style="aspect-ratio:16/10;background:#dde4f0;overflow:hidden;position:relative">
+                    <sc-if value="{{ bs.src }}" hint-placeholder-val="{{ false }}">
+                      <img src="{{ bs.src }}" alt="{{ bs.label }}" style="width:100%;height:100%;object-fit:{{ bs.fit }};display:block">
+                    </sc-if>
+                  </div>
+                  <div style="padding:13px 16px 16px">
+                    <div style="font-size:12.5px;font-weight:700;color:rgba(1,45,106,.62);margin-bottom:4px">{{ bs.label }}</div>
+                    <div style="font-size:11px;color:rgba(1,45,106,.42);margin-bottom:11px;line-height:1.35">{{ bs.hint }}</div>
+                    <label style="display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;background:#012D6A;color:#fff;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;transition:opacity .15s" style-hover="opacity:.82">
+                      <input type="file" accept="image/*" onChange="{{ bs.upload }}" style="display:none">
+                      Замінити фото
+                    </label>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 16px;color:rgba(1,45,106,.45)">Фото товарів</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
+              <sc-for list="{{ productImageSlots }}" as="ps" hint-placeholder-count="6">
+                <div style="background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 1px 6px rgba(1,45,106,.06)">
+                  <div style="aspect-ratio:3/4;background:#dde4f0;overflow:hidden;position:relative">
+                    <sc-if value="{{ ps.src }}" hint-placeholder-val="{{ false }}">
+                      <img src="{{ ps.src }}" alt="{{ ps.label }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                    </sc-if>
+                    <sc-if value="{{ ps.noSrc }}" hint-placeholder-val="{{ false }}">
+                      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(1,45,106,.3);font-size:11px;font-weight:600">—</div>
+                    </sc-if>
+                  </div>
+                  <div style="padding:10px 12px 12px">
+                    <div style="font-size:10.5px;font-weight:600;color:rgba(1,45,106,.5);margin-bottom:8px;line-height:1.3">{{ ps.label }}</div>
+                    <label style="display:flex;align-items:center;justify-content:center;padding:7px;background:#012D6A;color:#fff;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;transition:opacity .15s" style-hover="opacity:.82">
+                      <input type="file" accept="image/*" onChange="{{ ps.upload }}" style="display:none">
+                      Замінити
+                    </label>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── ANNOUNCEMENTS ── -->
+    <sc-if value="{{ isAnnounce }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <p style="margin:0 0 24px;color:rgba(1,45,106,.55);font-size:13.5px">Ці рядки з'являються в анонс-стрічці зверху на всіх сторінках. Зміни зберігаються автоматично.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+          <sc-for list="{{ announce }}" as="ann" hint-placeholder-count="3">
+            <div style="background:#fff;border-radius:13px;padding:20px 22px;box-shadow:0 2px 10px rgba(1,45,106,.07)">
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(1,45,106,.38);margin-bottom:14px">Рядок {{ ann.index }}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                  <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">🇺🇦 Українська</label>
+                  <input value="{{ ann.uk }}" onChange="{{ ann.setUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none">
+                </div>
+                <div>
+                  <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">🇬🇧 English</label>
+                  <input value="{{ ann.en }}" onChange="{{ ann.setEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none">
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── NEW DROP ── -->
+    <sc-if value="{{ isNewDrop }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <p style="margin:0 0 24px;color:rgba(1,45,106,.55);font-size:13.5px">Банер «Новий дроп» у верхній частині каталогу.</p>
+        <div style="max-width:640px;display:flex;flex-direction:column;gap:16px">
+          <div style="background:#fff;border-radius:13px;padding:20px 22px;box-shadow:0 2px 10px rgba(1,45,106,.07);display:flex;align-items:center;justify-content:space-between;gap:16px">
+            <div>
+              <div style="font-weight:700;font-size:14px">Видимість</div>
+              <div style="font-size:12.5px;color:rgba(1,45,106,.5);margin-top:3px">{{ newDrop.visibleLabel }}</div>
+            </div>
+            <button onClick="{{ newDrop.toggleVisible }}" style="padding:10px 22px;border-radius:8px;border:none;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:#fff;background:{{ newDrop.visibleBg }};transition:background .2s,opacity .15s" style-hover="opacity:.85">{{ newDrop.visibleLabel }}</button>
+          </div>
+          <div style="background:#fff;border-radius:13px;padding:22px;box-shadow:0 2px 10px rgba(1,45,106,.07)">
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(1,45,106,.38);margin-bottom:16px">Текст</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+              <div>
+                <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Eyebrow УКР</label>
+                <input value="{{ newDrop.eyebrowUk }}" onChange="{{ newDrop.setEyebrowUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+              <div>
+                <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Eyebrow EN</label>
+                <input value="{{ newDrop.eyebrowEn }}" onChange="{{ newDrop.setEyebrowEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Заголовок УКР</label>
+                <input value="{{ newDrop.titleUk }}" onChange="{{ newDrop.setTitleUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+              <div>
+                <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Заголовок EN</label>
+                <input value="{{ newDrop.titleEn }}" onChange="{{ newDrop.setTitleEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── LOOKBOOK ── -->
+    <sc-if value="{{ isLookbook }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <p style="margin:0 0 24px;color:rgba(1,45,106,.55);font-size:13.5px">Назва колекції та підпис на сторінці Лукбуку.</p>
+
+        <div style="max-width:900px;background:#fff;border-radius:13px;padding:24px;box-shadow:0 2px 10px rgba(1,45,106,.07);display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
+          <h3 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0;color:rgba(1,45,106,.45)">Сезонні тексти лукбуку</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Заголовок розділу УКР</label><input value="{{ lookbook.chapterOneUk }}" onChange="{{ lookbook.setChapterOneUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Chapter label EN</label><input value="{{ lookbook.chapterOneEn }}" onChange="{{ lookbook.setChapterOneEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Назва «The Lookbook» УКР</label><input value="{{ lookbook.titleUk }}" onChange="{{ lookbook.setTitleUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Title EN</label><input value="{{ lookbook.titleEn }}" onChange="{{ lookbook.setTitleEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div style="grid-column:1/-1"><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Опис УКР</label><input value="{{ lookbook.introUk }}" onChange="{{ lookbook.setIntroUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div style="grid-column:1/-1"><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Intro EN</label><input value="{{ lookbook.introEn }}" onChange="{{ lookbook.setIntroEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Підпис «пара» УКР</label><input value="{{ lookbook.capPairUk }}" onChange="{{ lookbook.setCapPairUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Pair caption EN</label><input value="{{ lookbook.capPairEn }}" onChange="{{ lookbook.setCapPairEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Підпис «сітка» УКР</label><input value="{{ lookbook.capGridUk }}" onChange="{{ lookbook.setCapGridUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Grid caption EN</label><input value="{{ lookbook.capGridEn }}" onChange="{{ lookbook.setCapGridEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Підпис «соло» УКР</label><input value="{{ lookbook.capSoloUk }}" onChange="{{ lookbook.setCapSoloUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Solo caption EN</label><input value="{{ lookbook.capSoloEn }}" onChange="{{ lookbook.setCapSoloEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">«On Court» заголовок УКР</label><input value="{{ lookbook.capWideTitleUk }}" onChange="{{ lookbook.setCapWideTitleUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Wide title EN</label><input value="{{ lookbook.capWideTitleEn }}" onChange="{{ lookbook.setCapWideTitleEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Підзаголовок УКР</label><input value="{{ lookbook.capWideSubUk }}" onChange="{{ lookbook.setCapWideSubUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Wide sub EN</label><input value="{{ lookbook.capWideSubEn }}" onChange="{{ lookbook.setCapWideSubEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Підпис «триптих» УКР</label><input value="{{ lookbook.capTrioUk }}" onChange="{{ lookbook.setCapTrioUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Triptych caption EN</label><input value="{{ lookbook.capTrioEn }}" onChange="{{ lookbook.setCapTrioEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Тег клубу УКР</label><input value="{{ lookbook.joinTagUk }}" onChange="{{ lookbook.setJoinTagUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Club tag EN</label><input value="{{ lookbook.joinTagEn }}" onChange="{{ lookbook.setJoinTagEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">«Приєднуйся до клубу» УКР</label><input value="{{ lookbook.joinTitleUk }}" onChange="{{ lookbook.setJoinTitleUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Join title EN</label><input value="{{ lookbook.joinTitleEn }}" onChange="{{ lookbook.setJoinTitleEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div style="grid-column:1/-1"><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Опис клубу УКР</label><input value="{{ lookbook.joinDescUk }}" onChange="{{ lookbook.setJoinDescUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+            <div style="grid-column:1/-1"><label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Join description EN</label><input value="{{ lookbook.joinDescEn }}" onChange="{{ lookbook.setJoinDescEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none"></div>
+          </div>
+        </div>
+
+        <div style="max-width:900px;margin-bottom:8px">
+          <h3 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 16px;color:rgba(1,45,106,.45)">Фото лукбуку (12 кадрів + фон «Приєднуйся до клубу»)</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
+            <sc-for list="{{ lookbookPhotoSlots }}" as="lps" hint-placeholder-count="6">
+              <div style="background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 1px 6px rgba(1,45,106,.06)">
+                <div style="aspect-ratio:3/4;background:#dde4f0;overflow:hidden;position:relative">
+                  <sc-if value="{{ lps.src }}" hint-placeholder-val="{{ false }}">
+                    <img src="{{ lps.src }}" alt="{{ lps.label }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                  </sc-if>
+                  <sc-if value="{{ lps.noSrc }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(1,45,106,.3);font-size:11px;font-weight:600">—</div>
+                  </sc-if>
+                </div>
+                <div style="padding:10px 12px 12px">
+                  <div style="font-size:10.5px;font-weight:600;color:rgba(1,45,106,.5);margin-bottom:8px;line-height:1.3">{{ lps.label }}</div>
+                  <label style="display:flex;align-items:center;justify-content:center;padding:7px;background:#012D6A;color:#fff;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;transition:opacity .15s" style-hover="opacity:.82">
+                    <input type="file" accept="image/*" onChange="{{ lps.upload }}" style="display:none">
+                    Замінити
+                  </label>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="max-width:640px;background:#fff;border-radius:13px;padding:24px;box-shadow:0 2px 10px rgba(1,45,106,.07);display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Назва колекції УКР</label>
+              <input value="{{ lookbook.collectionUk }}" onChange="{{ lookbook.setCollectionUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Collection name EN</label>
+              <input value="{{ lookbook.collectionEn }}" onChange="{{ lookbook.setCollectionEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Eyebrow УКР</label>
+              <input value="{{ lookbook.eyebrowUk }}" onChange="{{ lookbook.setEyebrowUk }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+            </div>
+            <div>
+              <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Eyebrow EN</label>
+              <input value="{{ lookbook.eyebrowEn }}" onChange="{{ lookbook.setEyebrowEn }}" style="width:100%;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none">
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── CATALOG PHOTOS ── -->
+    <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <p style="margin:0 0 28px;color:rgba(1,45,106,.55);font-size:13.5px;max-width:640px">Це 4 великі фото добірок на сторінці «Каталог». Завантажте або приберіть фото. Самі товари додаються в розділі «Товари» — вони показуються в каталозі автоматично.</p>
+        <div style="display:flex;flex-direction:column;gap:30px">
+          <sc-for list="{{ catalogGroups }}" as="cg" hint-placeholder-count="5">
+            <div>
+              <h3 style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 16px;color:rgba(1,45,106,.45)">{{ cg.title }}</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
+                <sc-for list="{{ cg.slots }}" as="sl" hint-placeholder-count="5">
+                  <div style="background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 1px 6px rgba(1,45,106,.06)">
+                    <div style="aspect-ratio:3/4;background:#dde4f0;overflow:hidden;position:relative">
+                      <sc-if value="{{ sl.hasImg }}" hint-placeholder-val="{{ false }}">
+                        <img src="{{ sl.src }}" alt="{{ sl.label }}" style="width:100%;height:100%;object-fit:cover;display:block">
+                        <button onClick="{{ sl.clear }}" title="Прибрати" style="position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:7px;border:none;background:rgba(1,20,40,.55);color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;line-height:1">✕</button>
+                      </sc-if>
+                      <sc-if value="{{ sl.noImg }}" hint-placeholder-val="{{ true }}">
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(1,45,106,.32);border:1px dashed rgba(1,45,106,.2);margin:8px;border-radius:8px;font-size:11px;font-weight:700;text-align:center;padding:8px">Немає фото</div>
+                      </sc-if>
+                    </div>
+                    <div style="padding:10px 12px 12px">
+                      <div style="font-size:10.5px;font-weight:600;color:rgba(1,45,106,.5);margin-bottom:8px;line-height:1.3">{{ sl.label }}</div>
+                      <label style="display:flex;align-items:center;justify-content:center;padding:7px;background:#012D6A;color:#fff;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;transition:opacity .15s" style-hover="opacity:.82">
+                        <input type="file" accept="image/*" onChange="{{ sl.upload }}" style="display:none">
+                        Завантажити
+                      </label>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── BROADCAST ── -->
+    <sc-if value="{{ isBroadcast }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <p style="margin:0 0 24px;color:rgba(1,45,106,.55);font-size:13.5px">Повідомлення прийде в Telegram усім, хто писав боту підтримки @blurproject_bot. Зараз отримувачів: <b>{{ broadcast.countLabel }}</b></p>
+        <div style="max-width:640px;background:#fff;border-radius:13px;padding:24px;box-shadow:0 2px 10px rgba(1,45,106,.07);display:flex;flex-direction:column;gap:16px">
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Фото (необовʼязково)</label>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <sc-if value="{{ broadcast.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ broadcast.photo }}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;display:block">
+              </sc-if>
+              <label style="padding:9px 16px;border:1.5px solid rgba(1,45,106,.2);border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;color:#012D6A">{{ broadcast.photoBtn }}<input type="file" accept="image/*" onChange="{{ broadcast.pickPhoto }}" style="display:none"></label>
+              <sc-if value="{{ broadcast.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ broadcast.clearPhoto }}" style="background:none;border:none;color:#b42318;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer">Прибрати</button>
+              </sc-if>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:6px">Текст повідомлення</label>
+            <textarea value="{{ broadcast.message }}" onChange="{{ broadcast.setMessage }}" placeholder="Привіт! У нас новий дроп…" rows="8" style="width:100%;box-sizing:border-box;padding:10px 13px;border:1.5px solid rgba(1,45,106,.14);border-radius:8px;font:inherit;font-size:13.5px;background:#f7f9fc;color:#012D6A;outline:none;resize:vertical"></textarea>
+            <div style="font-size:11.5px;color:rgba(1,45,106,.45);margin-top:6px">{{ broadcast.limitHint }}</div>
+          </div>
+          <button onClick="{{ broadcast.send }}" disabled="{{ broadcast.sending }}" style="align-self:flex-start;padding:11px 22px;background:#012D6A;color:#fff;border:none;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">{{ broadcast.sendLabel }}</button>
+          <sc-if value="{{ broadcast.hasResult }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13px;color:rgba(1,45,106,.7)">{{ broadcast.result }}</p>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── SETTINGS ── -->
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px clamp(20px,3vw,48px)">
+        <div style="max-width:480px;display:flex;flex-direction:column;gap:16px">
+          <div style="background:#fff;border-radius:13px;padding:24px;box-shadow:0 2px 10px rgba(1,45,106,.07)">
+            <h3 style="margin:0 0 8px;font-size:15px;font-weight:700">Скинути всі налаштування</h3>
+            <p style="margin:0 0 20px;font-size:13.5px;color:rgba(1,45,106,.55)">Видаляє всі зміни та повертає початкові дані.</p>
+            <button onClick="{{ resetAll }}" style="padding:12px 26px;background:#ef4444;color:#fff;border:none;border-radius:8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:opacity .15s" style-hover="opacity:.82">Скинути все</button>
+          </div>
+          <div style="background:#fff;border-radius:13px;padding:24px;box-shadow:0 2px 10px rgba(1,45,106,.07)">
+            <h3 style="margin:0 0 16px;font-size:15px;font-weight:700">Відкрити сторінки</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a href="Blur Project.dc.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#eef2f8;border-radius:9px;font-weight:600;font-size:13.5px;transition:background .15s" style-hover="background:rgba(1,45,106,.1)">Головна <span>→</span></a>
+              <a href="Каталог.dc.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#eef2f8;border-radius:9px;font-weight:600;font-size:13.5px;transition:background .15s" style-hover="background:rgba(1,45,106,.1)">Каталог <span>→</span></a>
+              <a href="Лукбук.dc.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#eef2f8;border-radius:9px;font-weight:600;font-size:13.5px;transition:background .15s" style-hover="background:rgba(1,45,106,.1)">Лукбук <span>→</span></a>
+              <a href="Профіль.dc.html" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#eef2f8;border-radius:9px;font-weight:600;font-size:13.5px;transition:background .15s" style-hover="background:rgba(1,45,106,.1)">Профіль <span>→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <!-- PRODUCT EDIT DRAWER -->
+  <sc-if value="{{ editOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:flex-end">
+      <div onClick="{{ editHandlers.close }}" style="position:absolute;inset:0;background:rgba(1,10,30,.46)"></div>
+      <div style="position:relative;z-index:1;width:min(510px,100%);height:100%;background:#fff;overflow-y:auto;box-shadow:-16px 0 48px rgba(1,10,30,.18);display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid rgba(1,45,106,.09);position:sticky;top:0;background:#fff;z-index:1">
+          <h2 style="margin:0;font-size:16px;font-weight:800">Редагувати товар</h2>
+          <button onClick="{{ editHandlers.close }}" style="font-size:12px;font-weight:700;background:none;border:none;cursor:pointer;color:rgba(1,45,106,.4);padding:6px;transition:color .15s" style-hover="color:#012D6A">✕ Закрити</button>
+        </div>
+        <div style="padding:26px;display:flex;flex-direction:column;gap:22px;flex:1">
+
+          <!-- images -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:14px">Фото по кольорах</div>
+            <sc-if value="{{ editHandlers.noColorsSel }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:16px;background:#f7f9fc;border:1px dashed rgba(1,45,106,.18);border-radius:10px;font-size:12.5px;color:rgba(1,45,106,.5)">Оберіть кольори нижче — для кожного з'явиться місце під фото. Перший колір стане головним.</div>
+            </sc-if>
+            <sc-if value="{{ editHandlers.hasColorsSel }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <sc-for list="{{ editHandlers.variantSlots }}" as="vs" hint-placeholder-count="1">
+                  <div style="border:1.5px solid rgba(1,45,106,.1);border-radius:12px;padding:14px">
+                    <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">
+                      <span style="width:20px;height:20px;border-radius:50%;background:{{ vs.hex }};border:1px solid rgba(1,45,106,.2)"></span>
+                      <span style="font-weight:700;font-size:13px">{{ vs.label }}</span>
+                      <sc-if value="{{ vs.isDefault }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#012D6A;background:rgba(1,45,106,.08);padding:3px 8px;border-radius:6px">Головний</span></sc-if>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                      <div>
+                        <div style="font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:7px">Основне</div>
+                        <div style="aspect-ratio:3/4;background:#dde4f0;border-radius:10px;overflow:hidden;margin-bottom:8px">
+                          <sc-if value="{{ vs.main }}" hint-placeholder-val="{{ false }}"><img src="{{ vs.main }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                          <sc-if value="{{ vs.noMain }}" hint-placeholder-val="{{ true }}"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(1,45,106,.28);font-size:11px;font-weight:600">Немає</div></sc-if>
+                        </div>
+                        <label style="display:flex;align-items:center;justify-content:center;padding:8px;background:#012D6A;color:#fff;border-radius:8px;cursor:pointer;font-size:11.5px;font-weight:700" style-hover="opacity:.82"><input type="file" accept="image/*" onChange="{{ vs.uploadMain }}" style="display:none">Завантажити</label>
+                      </div>
+                      <div>
+                        <div style="font-size:11.5px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:7px">Hover (наведення)</div>
+                        <div style="aspect-ratio:3/4;background:#dde4f0;border-radius:10px;overflow:hidden;margin-bottom:8px">
+                          <sc-if value="{{ vs.alt }}" hint-placeholder-val="{{ false }}"><img src="{{ vs.alt }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+                          <sc-if value="{{ vs.noAlt }}" hint-placeholder-val="{{ true }}"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(1,45,106,.28);font-size:11px;font-weight:600">Немає</div></sc-if>
+                        </div>
+                        <label style="display:flex;align-items:center;justify-content:center;padding:8px;background:#012D6A;color:#fff;border-radius:8px;cursor:pointer;font-size:11.5px;font-weight:700" style-hover="opacity:.82"><input type="file" accept="image/*" onChange="{{ vs.uploadAlt }}" style="display:none">Завантажити</label>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- names -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:14px">Назва</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:5px">Українська</label>
+                <input value="{{ editHandlers.nameUk }}" onChange="{{ editHandlers.setNameUk }}" placeholder="Назва товару" style="width:100%;padding:11px 14px;border:1.5px solid rgba(1,45,106,.14);border-radius:9px;font:inherit;font-size:14px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:5px">English</label>
+                <input value="{{ editHandlers.nameEn }}" onChange="{{ editHandlers.setNameEn }}" placeholder="Product name" style="width:100%;padding:11px 14px;border:1.5px solid rgba(1,45,106,.14);border-radius:9px;font:inherit;font-size:14px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+            </div>
+          </div>
+
+          <!-- description -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:14px">Опис (блок «Деталі» на сторінці товару)</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:5px">Українська</label>
+                <textarea value="{{ editHandlers.descUk }}" onChange="{{ editHandlers.setDescUk }}" rows="4" placeholder="Склад, крій, деталі… Якщо порожньо — покажеться загальний текст" style="width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid rgba(1,45,106,.14);border-radius:9px;font:inherit;font-size:14px;background:#f7f9fc;color:#012D6A;outline:none;resize:vertical"></textarea>
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:5px">English</label>
+                <textarea value="{{ editHandlers.descEn }}" onChange="{{ editHandlers.setDescEn }}" rows="4" placeholder="Materials, fit, details…" style="width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid rgba(1,45,106,.14);border-radius:9px;font:inherit;font-size:14px;background:#f7f9fc;color:#012D6A;outline:none;resize:vertical"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- price + category -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:14px">Ціна та категорія</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:5px">Ціна ₴ (лише цифри)</label>
+                <input type="number" value="{{ editHandlers.price }}" onChange="{{ editHandlers.setPrice }}" placeholder="2500" style="width:100%;padding:11px 14px;border:1.5px solid rgba(1,45,106,.14);border-radius:9px;font:inherit;font-size:14px;background:#f7f9fc;color:#012D6A;outline:none">
+              </div>
+              <div>
+                <label style="display:block;font-size:12px;font-weight:700;color:rgba(1,45,106,.5);margin-bottom:5px">Категорія</label>
+                <select value="{{ editHandlers.category }}" onChange="{{ editHandlers.setCategory }}" style="width:100%;padding:11px 14px;border:1.5px solid rgba(1,45,106,.14);border-radius:9px;font:inherit;font-size:13px;background:#f7f9fc;color:#012D6A;outline:none;appearance:none">
+                  <sc-for list="{{ editHandlers.categoryOptions }}" as="co" hint-placeholder-count="10">
+                    <option value="{{ co.key }}">{{ co.label }}</option>
+                  </sc-for>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- gender -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:14px">Стать</div>
+            <div style="display:flex;gap:8px">
+              <sc-for list="{{ editHandlers.genderOptions }}" as="go" hint-placeholder-count="3">
+                <button onClick="{{ go.onClick }}" style="flex:1;padding:12px;border-radius:10px;border:1.5px solid {{ go.border }};background:{{ go.bg }};color:{{ go.color }};font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s">{{ go.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- colors -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:6px">Доступні кольори</div>
+            <div style="font-size:11.5px;color:rgba(1,45,106,.45);margin-bottom:14px">Натисніть, щоб позначити наявні кольори товару.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:11px">
+              <sc-for list="{{ editHandlers.colorSwatches }}" as="cs" hint-placeholder-count="14">
+                <button onClick="{{ cs.onToggle }}" title="{{ cs.label }}" style="display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;cursor:pointer;padding:0;width:52px">
+                  <span style="width:34px;height:34px;border-radius:50%;background:{{ cs.hex }};border:{{ cs.ringW }} solid {{ cs.ring }};box-shadow:0 1px 3px rgba(1,45,106,.14);display:flex;align-items:center;justify-content:center;transition:all .12s">
+                    <span style="font-size:15px;line-height:1;font-weight:800;color:{{ cs.checkColor }};opacity:{{ cs.check }}">✓</span>
+                  </span>
+                  <span style="font-size:9.5px;font-weight:600;color:rgba(1,45,106,.55);text-align:center;line-height:1.15">{{ cs.label }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- badges -->
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:6px">Наявність по розмірах</div>
+            <div style="font-size:11.5px;color:rgba(1,45,106,.45);margin-bottom:14px;line-height:1.4">Скільки штук є в наявності. Розмір із <b>0</b> автоматично стане недоступним на сайті. Порожнє поле = без обліку, розмір залишається доступним. Кількість списується автоматично при замовленні.</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px">
+              <sc-for list="{{ editHandlers.stockFields }}" as="sf" hint-placeholder-count="4">
+                <div style="background:#f7f9fc;border:1.5px solid {{ sf.border }};border-radius:10px;padding:10px 12px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                    <span style="font-weight:800;font-size:13px">{{ sf.size }}</span>
+                    <span style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{{ sf.hintColor }}">{{ sf.hint }}</span>
+                  </div>
+                  <input type="number" min="0" value="{{ sf.value }}" onChange="{{ sf.onChange }}" placeholder="—" style="width:100%;padding:8px 10px;border:1.5px solid rgba(1,45,106,.14);border-radius:7px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#012D6A;outline:none;box-sizing:border-box">
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(1,45,106,.42);margin-bottom:14px">Мітки</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 16px;background:#f7f9fc;border-radius:10px;flex:1;min-width:150px;border:1.5px solid rgba(1,45,106,.11)">
+                <input type="checkbox" checked="{{ editHandlers.badge }}" onChange="{{ editHandlers.toggleBadge }}" style="width:16px;height:16px;accent-color:#012D6A">
+                <div>
+                  <div style="font-weight:700;font-size:13px">Новинка</div>
+                  <div style="font-size:11px;color:rgba(1,45,106,.45);margin-top:2px">Мітка «New»</div>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 16px;background:#f7f9fc;border-radius:10px;flex:1;min-width:150px;border:1.5px solid rgba(1,45,106,.11)">
+                <input type="checkbox" checked="{{ editHandlers.comingSoon }}" onChange="{{ editHandlers.toggleComingSoon }}" style="width:16px;height:16px;accent-color:#f59e0b">
+                <div>
+                  <div style="font-weight:700;font-size:13px">Скоро буде</div>
+                  <div style="font-size:11px;color:rgba(1,45,106,.45);margin-top:2px">Мітка «Скоро»</div>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 16px;background:#f7f9fc;border-radius:10px;flex:1;min-width:150px;border:1.5px solid rgba(1,45,106,.11)">
+                <input type="checkbox" checked="{{ editHandlers.soldOut }}" onChange="{{ editHandlers.toggleSoldOut }}" style="width:16px;height:16px;accent-color:#111">
+                <div>
+                  <div style="font-weight:700;font-size:13px">Продано</div>
+                  <div style="font-size:11px;color:rgba(1,45,106,.45);margin-top:2px">Мітка «SOLD OUT»</div>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 16px;background:#f7f9fc;border-radius:10px;flex:1;min-width:150px;border:1.5px solid rgba(1,45,106,.11)">
+                <input type="checkbox" checked="{{ editHandlers.mostWanted }}" onChange="{{ editHandlers.toggleMostWanted }}" style="width:16px;height:16px;accent-color:#5b6673">
+                <div>
+                  <div style="font-weight:700;font-size:13px">Most Wanted</div>
+                  <div style="font-size:11px;color:rgba(1,45,106,.45);margin-top:2px">Піднімає товар угору каталогу</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div style="padding:18px 26px;border-top:1px solid rgba(1,45,106,.09);position:sticky;bottom:0;background:#fff">
+          <button onClick="{{ editHandlers.save }}" style="width:100%;padding:14px;background:#012D6A;color:#fff;border:none;border-radius:10px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.02em;transition:opacity .15s" style-hover="opacity:.85">Зберегти зміни</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:28px;right:28px;z-index:202;background:#012D6A;color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;font-size:13.5px">Завантажуємо фото…</div>
+  </sc-if>
+
+  <sc-if value="{{ hasSyncError }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:201;background:#b42318;color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;font-size:13.5px">⚠ {{ syncError }}</div>
+  </sc-if>
+
+  <!-- TOAST -->
+  <div style="position:fixed;bottom:28px;right:28px;z-index:200;background:#16a34a;color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(22,163,74,.35);opacity:{{ toastOpacity }};transition:opacity .35s ease;pointer-events:none">
+    ✓ Збережено
+  </div>
+
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const COLORS = [
+  { key: 'navy', label: 'Синій', hex: '#012D6A' },
+  { key: 'blue', label: 'Блакитний', hex: '#5b8fd0' },
+  { key: 'white', label: 'Білий', hex: '#ffffff' },
+  { key: 'cream', label: 'Молочний', hex: '#f3ece0' },
+  { key: 'beige', label: 'Бежевий', hex: '#e0d3ba' },
+  { key: 'grey', label: 'Сірий', hex: '#9aa2ad' },
+  { key: 'black', label: 'Чорний', hex: '#141414' },
+  { key: 'brown', label: 'Коричневий', hex: '#7c5a3a' },
+  { key: 'pink', label: 'Рожевий', hex: '#f4a9c0' },
+  { key: 'red', label: 'Червоний', hex: '#cf3a3a' },
+  { key: 'orange', label: 'Помаранчевий', hex: '#e5813a' },
+  { key: 'yellow', label: 'Жовтий', hex: '#efc63f' },
+  { key: 'green', label: 'Зелений', hex: '#3f7d55' },
+  { key: 'purple', label: 'Фіолетовий', hex: '#7b5cc4' },
+];
+const CATEGORIES = [
+  { key: 'tshirts', label: 'Футболки' },
+  { key: 'pants', label: 'Штани' },
+  { key: 'totes', label: 'Шопери' },
+  { key: 'caps', label: 'Кепки' },
+  { key: 'accessories', label: 'Аксесуари' },
+  { key: 'sweaters', label: 'Кофти' },
+  { key: 'ziphoodies', label: 'Зіп худі' },
+  { key: 'hoodies', label: 'Худі' },
+  { key: 'jerseys', label: 'Джерсі' },
+  { key: 'shorts', label: 'Шорти' },
+];
+const DEFAULT_PRODUCTS = [
+  { id: 'navy', nameUk: 'Tennis Tee Navy', nameEn: 'Tennis Tee Navy', price: '2500', category: 'tshirts', gender: 'unisex', colors: ['navy'], mainImg: 'assets/img7.png', altImg: 'assets/img8.png', badge: true, comingSoon: false, soldOut: false, mostWanted: true , stock: { S: 10, M: 10, L: 10, XL: 10 } },
+  { id: 'white', nameUk: 'Tennis Tee White', nameEn: 'Tennis Tee White', price: '2500', category: 'tshirts', gender: 'unisex', colors: ['white'], mainImg: 'assets/img9.png', altImg: 'assets/img10.png', badge: false, comingSoon: false, soldOut: false, mostWanted: false , stock: { S: 10, M: 10, L: 10, XL: 10 } },
+  { id: 'black', nameUk: 'Tennis Tee Black', nameEn: 'Tennis Tee Black', price: '2500', category: 'tshirts', gender: 'unisex', colors: ['black'], mainImg: 'assets/img11.png', altImg: 'assets/img12.png', badge: false, comingSoon: false, soldOut: false, mostWanted: false , stock: { S: 10, M: 10, L: 10, XL: 10 } },
+];
+const DEFAULT_ANNOUNCE = [
+  ['Безкоштовна доставка від ₴2500 по Україні', 'Free shipping on orders over ₴2500'],
+  ['Tennis Club — SS26 у продажу', 'Tennis Club — SS26 out now'],
+  ['Blur Project® — зроблено в Україні', 'Blur Project® — made in Ukraine'],
+];
+const DEFAULT_IMAGES = { logoHeader: 'assets/img2.png', logoFooter: 'assets/img14.png', heroImg: 'assets/img4.jpg', heroWordmark: 'assets/img5.png', bannerImg: 'assets/img6.jpg', accessoriesImg: 'assets/img13.jpg', newsImg: 'assets/img15.png' };
+const DEFAULT_NEW_DROP = { visible: true, eyebrowUk: 'Новий дроп', eyebrowEn: 'New Drop', titleUk: 'Очікуйте новий дроп', titleEn: 'New drop — coming soon' };
+const DEFAULT_LOOKBOOK = {
+  collectionUk: '', collectionEn: '',
+  eyebrowUk: 'Лукбук', eyebrowEn: 'Lookbook',
+  chapterOneUk: 'Розділ 01', chapterOneEn: 'Chapter 01',
+  titleUk: 'Лукбук', titleEn: 'The Lookbook',
+  introUk: 'Кампанія сезону в горизонтальному форматі. Гортайте вниз — кадри відкриваються один за одним.', introEn: 'The season campaign, read left to right. Scroll down — frames reveal one after another.',
+  capPairUk: 'Пара образів', capPairEn: 'The pairing',
+  capGridUk: 'Серія кадрів', capGridEn: 'The series',
+  capSoloUk: 'Соло', capSoloEn: 'Solo frame',
+  capWideTitleUk: 'On Court', capWideTitleEn: 'On Court',
+  capWideSubUk: 'Повнокадровий розворот', capWideSubEn: 'Full-bleed spread',
+  capTrioUk: 'Триптих', capTrioEn: 'Triptych',
+  joinTagUk: 'BP Members', joinTagEn: 'BP Members',
+  joinTitleUk: 'Приєднуйся до клубу', joinTitleEn: 'Join the club',
+  joinDescUk: 'Ранній доступ до дропів, закриті прев’ю лукбуків і бонуси клубу.', joinDescEn: 'Early access to drops, private lookbook previews and club perks.',
+  photos: {},
+};
+
+class Component extends DCLogic {
+  state = {
+    adminChecking: true,
+    adminOk: false,
+    loginPass: '',
+    loginError: '',
+    section: 'products',
+    products: DEFAULT_PRODUCTS,
+    broadcastSubject: '',
+    broadcastMessage: '',
+    broadcastPhoto: '',
+    broadcastSending: false,
+    broadcastResult: '',
+    subscriberCount: null,
+    announce: DEFAULT_ANNOUNCE,
+    images: DEFAULT_IMAGES,
+    newDrop: DEFAULT_NEW_DROP,
+    lookbook: DEFAULT_LOOKBOOK,
+    editingProduct: null,
+    catalog: {},
+    savedToast: false,
+  };
+
+  componentDidMount() {
+    this._saveTimers = {};
+    const token = (() => { try { return localStorage.getItem('bp_admin_token') || ''; } catch (e) { return ''; } })();
+    if (!token) { this.setState({ adminChecking: false, adminOk: false }); }
+    else {
+      fetch('/api/admin-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'check', token }) })
+        .then(r => r.json()).then(d => this.setState({ adminChecking: false, adminOk: !!(d && d.ok) }))
+        .catch(() => this.setState({ adminChecking: false, adminOk: false }));
+    }
+    this._loadStore();
+    this._pullSite().then(() => setTimeout(() => { this._pullStock(); this._seedBracelet(); }, 300));
+    fetch('/api/tg-broadcast', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'count' }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data && typeof data.count === 'number') this.setState({ subscriberCount: data.count }); })
+      .catch(() => {});
+  }
+
+  componentWillUnmount() {
+    if (this._toastTimer) clearTimeout(this._toastTimer);
+    Object.values(this._saveTimers || {}).forEach(t => clearTimeout(t));
+  }
+
+  _seedBracelet() {
+    // one-time seeding of products prepared in code; each item is added only if its id is missing
+    if (!this.state.adminOk) { setTimeout(() => this._seedBracelet(), 1500); return; }
+    const list = this.state.products || [];
+    const hoodieDescUk = 'Італійський трикотаж\nВисокоякісний друк\nПомірний оверсайз';
+    const hoodieDescEn = 'Italian knit fabric\nHigh-quality print\nRelaxed oversized fit';
+    const hoodie = (color, uk, en) => ({
+      id: 'hoodie-tennis-' + color, nameUk: 'Blur Project Hoodie «Tennis» ' + uk, nameEn: 'Blur Project Hoodie “Tennis” ' + en, price: '3550',
+      category: 'sweaters', gender: 'unisex', colors: [color],
+      mainImg: 'assets/products/hoodie-' + color + '-front.png', altImg: 'assets/products/hoodie-' + color + '-back.png',
+      badge: true, comingSoon: false, soldOut: false, mostWanted: false, stock: {},
+      descUk: hoodieDescUk, descEn: hoodieDescEn,
+    });
+    const seeds = [
+      { id: 'bp-bracelet', nameUk: 'Браслет BP Silver', nameEn: 'BP Silver Bracelet', price: '4200',
+        category: 'accessories', gender: 'unisex', colors: [],
+        mainImg: 'assets/products/bracelet-1.png', altImg: 'assets/products/bracelet-2.jpg',
+        badge: false, comingSoon: false, soldOut: false, mostWanted: false,
+        stock: { M: '', L: '' }, sizes: ['M', 'L'],
+        descUk: 'Браслет зі срібла 925 проби з підвісками-ініціалами B і P.\n\nРозміри: M, L.',
+        descEn: '925 sterling silver bracelet with B and P initial charms.\n\nSizes: M, L.' },
+      hoodie('navy', 'Navy', 'Navy'),
+      hoodie('black', 'Black', 'Black'),
+      hoodie('white', 'White', 'White'),
+    ];
+    const done = (id) => { try { return !!localStorage.getItem('bp_seed_' + id); } catch (e) { return false; } };
+    const add = seeds.filter(it => !done(it.id) && !list.some(p => p.id === it.id));
+    seeds.forEach(it => { try { localStorage.setItem('bp_seed_' + it.id, '1'); } catch (e) {} });
+    if (!add.length) return;
+    const next = [...list, ...add];
+    this.setState({ products: next });
+    this._save('bp_products', next);
+  }
+
+  _loadStore() {
+    try {
+      const p = localStorage.getItem('bp_products');
+      const a = localStorage.getItem('bp_announce');
+      const img = localStorage.getItem('bp_images');
+      const nd = localStorage.getItem('bp_newdrop');
+      const lb = localStorage.getItem('bp_lookbook');
+      const cat = localStorage.getItem('bp_catalog');
+      this.setState({
+        products: p ? JSON.parse(p) : DEFAULT_PRODUCTS,
+        announce: a ? JSON.parse(a) : DEFAULT_ANNOUNCE,
+        images: img ? JSON.parse(img) : DEFAULT_IMAGES,
+        newDrop: nd ? JSON.parse(nd) : DEFAULT_NEW_DROP,
+        lookbook: lb ? JSON.parse(lb) : DEFAULT_LOOKBOOK,
+        catalog: cat ? JSON.parse(cat) : {},
+      });
+    } catch(e) {}
+  }
+
+  _save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+    this._pushSite(key, val);
+    this._showToast();
+  }
+
+  _pushSite(key, val) {
+    const token = (() => { try { return localStorage.getItem('bp_admin_token') || ''; } catch (e) { return ''; } })();
+    fetch('/api/store', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'setSite', key, value: val, token, loadedAt: this._siteLoadedAt || 0 }),
+    }).then(r => {
+      if (!r.ok) this.setState({ syncError: r.status === 413 ? 'Файл завеликий — зменшіть фото' : (r.status === 401 ? 'Сесія завершилась — увійдіть знову' : 'Не збережено на сервері') });
+      else if (this.state.syncError) this.setState({ syncError: '' });
+    }).catch(() => this.setState({ syncError: 'Немає зʼєднання з сервером' }));
+  }
+
+  _pullSite() {
+    return fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'getSite' }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.data) return;
+        this._siteLoadedAt = Date.now();
+        Object.keys(d.data).forEach(k => { try { localStorage.setItem(k, JSON.stringify(d.data[k])); } catch (e) {} });
+        if (Object.keys(d.data).length) this._loadStore();
+        // first run: push anything this browser has that the server doesn't yet
+        ['bp_products', 'bp_images', 'bp_catalog', 'bp_lookbook', 'bp_newdrop', 'bp_announce'].forEach(k => {
+          if (d.data[k] !== undefined) return;
+          try { const v = localStorage.getItem(k); if (v) this._pushSite(k, JSON.parse(v)); } catch (e) {}
+        });
+      }).catch(() => {});
+  }
+
+  _pullStock() {
+    fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'getStock' }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.stock) {
+          const next = this.state.products.map(p => {
+            const dbSt = d.stock[p.id];
+            if (!dbSt) return p;
+            const merged = { ...(p.stock || {}) };
+            ['S', 'M', 'L', 'XL'].forEach(sz => { if (dbSt[sz] != null) merged[sz] = dbSt[sz]; });
+            return { ...p, stock: merged };
+          });
+          this.setState(st => {
+            const patch = { products: next };
+            const ep = st.editingProduct;
+            if (ep) {
+              const dbSt = d.stock[ep.id];
+              if (dbSt) {
+                const merged = { ...(ep.stock || {}) };
+                ['S', 'M', 'L', 'XL'].forEach(sz => { if (dbSt[sz] != null) merged[sz] = dbSt[sz]; });
+                patch.editingProduct = { ...ep, stock: merged };
+              }
+            }
+            return patch;
+          });
+          try { localStorage.setItem('bp_products', JSON.stringify(next)); } catch (e) {}
+          this._syncMeta(next);
+          return;
+        }
+        this._syncMeta(this.state.products);
+      })
+      .catch(() => this._syncMeta(this.state.products));
+  }
+
+  _syncMeta(products) {
+    const payload = (products || []).map(p => ({ id: p.id, name: p.nameUk || p.nameEn || p.id, price: Number(p.price) || 0 }));
+    fetch('/api/store', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'syncMeta', products: payload }),
+    }).catch(() => {});
+  }
+
+  _syncBot(products, opts) {
+    // stock is sent only for the product that was just edited, so stale numbers in an
+    // open tab never overwrite what orders or the Telegram bot have changed since
+    const o = opts || {};
+    const payload = (products || []).map(p => {
+      const item = { id: p.id, name: p.nameUk || p.nameEn || p.id, price: Number(p.price) || 0 };
+      if (p.id === o.stockFor) item.stock = p.stock || {};
+      return item;
+    });
+    const token = (() => { try { return localStorage.getItem('bp_admin_token') || ''; } catch (e) { return ''; } })();
+    fetch('/api/store', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'syncProducts', products: payload, removed: o.removed || [], token }),
+    }).catch(() => {});
+  }
+
+  _syncBotLegacy(products) {
+    const payload = (products || []).map(p => ({
+      id: p.id,
+      name: p.nameUk || p.nameEn || p.id,
+      price: Number(p.price) || 0,
+      stock: p.stock || {},
+    }));
+    fetch('/api/store', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'syncProducts', products: payload }),
+    }).catch(() => {});
+  }
+
+  _debSave(key, val) {
+    clearTimeout(this._saveTimers[key]);
+    this._saveTimers[key] = setTimeout(() => this._save(key, val), 700);
+  }
+
+  _showToast() {
+    this.setState({ savedToast: true });
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => this.setState({ savedToast: false }), 2400);
+  }
+
+  _upload(e, cb) {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = '';
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        // shrink to max 2000px; keep PNG for logos/transparent art, JPEG for photos
+        const max = 2000;
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        const isPng = file.type === 'image/png';
+        const dataUrl = cv.toDataURL(isPng ? 'image/png' : 'image/jpeg', 0.86);
+        const token = (() => { try { return localStorage.getItem('bp_admin_token') || ''; } catch (x) { return ''; } })();
+        this.setState({ uploading: true });
+        fetch('/api/image', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'upload', token, dataUrl }),
+        }).then(res => res.json().then(d => ({ ok: res.ok, d })))
+          .then(({ ok, d }) => {
+            this.setState({ uploading: false });
+            if (ok && d && d.url) cb(d.url);
+            else this.setState({ syncError: 'Фото не завантажилось: ' + ((d && d.error) || 'помилка сервера') });
+          })
+          .catch(() => this.setState({ uploading: false, syncError: 'Фото не завантажилось — немає зʼєднання' }));
+      };
+      img.onerror = () => this.setState({ syncError: 'Не вдалося прочитати файл' });
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  renderVals() {
+    const s = this.state;
+
+    const NAV = [
+      { id: 'products', icon: '📦', label: 'Товари' },
+      { id: 'images',   icon: '🖼',  label: 'Зображення' },
+      { id: 'announce', icon: '📢', label: 'Анонси' },
+      { id: 'newdrop',  icon: '🆕', label: 'Новий дроп' },
+      { id: 'lookbook', icon: '📸', label: 'Лукбук' },
+      { id: 'catalog',  icon: '🗂', label: 'Каталог' },
+      { id: 'broadcast', icon: '✉', label: 'Розсилка' },
+      { id: 'settings', icon: '⚙',  label: 'Налаштування' },
+    ];
+    const navItems = NAV.map(n => ({
+      ...n,
+      bg: s.section === n.id ? 'rgba(255,255,255,.17)' : 'transparent',
+      onClick: () => this.setState({ section: n.id }),
+    }));
+    const titles = { products: 'Товари', images: 'Зображення', announce: 'Анонс-рядок', newdrop: 'Новий дроп', lookbook: 'Лукбук', catalog: 'Каталог — фото товарів', settings: 'Налаштування' };
+
+    /* products */
+    const products = s.products.map((p, i) => ({
+      ...p,
+      noMainImg: !p.mainImg,
+      onEdit: () => this.setState({ editingProduct: { ...p } }),
+      onDelete: () => {
+        const next = s.products.filter((_, j) => j !== i);
+        this.setState({ products: next });
+        this._save('bp_products', next);
+        this._syncBot(next, { removed: [p.id] });
+      },
+    }));
+
+    /* edit drawer */
+    const ep = s.editingProduct;
+    const editOpen = !!ep;
+    const selColors = ep ? (ep.colors || []) : [];
+    const editHandlers = ep ? {
+      nameUk: ep.nameUk, nameEn: ep.nameEn, price: ep.price,
+      descUk: ep.descUk || '', descEn: ep.descEn || '',
+      setDescUk: e => this.setState({ editingProduct: { ...ep, descUk: e.target.value } }),
+      setDescEn: e => this.setState({ editingProduct: { ...ep, descEn: e.target.value } }),
+      category: ep.category, badge: ep.badge, comingSoon: ep.comingSoon, soldOut: ep.soldOut, mostWanted: ep.mostWanted,
+      gender: ep.gender || 'unisex',
+      genderOptions: [{ key:'men', label:'Чоловіче' }, { key:'women', label:'Жіноче' }, { key:'unisex', label:'Унісекс' }].map(g => {
+        const sel = (ep.gender || 'unisex') === g.key;
+        return { key:g.key, label:g.label, bg: sel?'#012D6A':'#f7f9fc', color: sel?'#fff':'#012D6A', border: sel?'#012D6A':'rgba(1,45,106,.14)', onClick: () => this.setState({ editingProduct: { ...this.state.editingProduct, gender: g.key } }) };
+      }),
+      mainImg: ep.mainImg, altImg: ep.altImg,
+      noMainImg: !ep.mainImg, noAltImg: !ep.altImg,
+      categoryOptions: CATEGORIES.map(c => ({ ...c, selected: ep.category === c.key })),
+      colorSwatches: COLORS.map(c => ({
+        key: c.key, label: c.label, hex: c.hex,
+        selected: selColors.includes(c.key),
+        ring: selColors.includes(c.key) ? '#012D6A' : 'rgba(1,45,106,.16)',
+        ringW: selColors.includes(c.key) ? '3px' : '1.5px',
+        check: selColors.includes(c.key) ? 1 : 0,
+        checkColor: (c.key === 'white' || c.key === 'cream' || c.key === 'beige' || c.key === 'yellow') ? '#012D6A' : '#fff',
+        onToggle: () => {
+          const cur = this.state.editingProduct.colors || [];
+          const next = cur.includes(c.key) ? cur.filter(x => x !== c.key) : [...cur, c.key];
+          this.setState({ editingProduct: { ...this.state.editingProduct, colors: next } });
+        },
+      })),
+      setNameUk: e => this.setState({ editingProduct: { ...ep, nameUk: e.target.value } }),
+      stockFields: ['S', 'M', 'L', 'XL'].map(size => {
+        const raw = (ep.stock || {})[size];
+        const untracked = raw === undefined || raw === null || raw === '';
+        const n = untracked ? null : (parseInt(raw, 10) || 0);
+        return {
+          size,
+          value: untracked ? '' : String(n),
+          hint: untracked ? 'не вказано' : (n === 0 ? 'немає' : (n <= 2 ? 'мало' : 'є')),
+          hintColor: untracked ? 'rgba(1,45,106,.32)' : (n === 0 ? '#ef4444' : (n <= 2 ? '#f59e0b' : 'rgba(1,45,106,.4)')),
+          border: (!untracked && n === 0) ? 'rgba(239,68,68,.28)' : 'rgba(1,45,106,.11)',
+          onChange: e => {
+            const cur = this.state.editingProduct;
+            const v = e.target.value;
+            const nextStock = { ...(cur.stock || {}) };
+            if (v === '') delete nextStock[size];
+            else nextStock[size] = Math.max(0, parseInt(v, 10) || 0);
+            this.setState({ editingProduct: { ...cur, stock: nextStock } });
+          },
+        };
+      }),
+      setNameEn: e => this.setState({ editingProduct: { ...ep, nameEn: e.target.value } }),
+      setPrice:  e => this.setState({ editingProduct: { ...ep, price: e.target.value } }),
+      setCategory: e => this.setState({ editingProduct: { ...ep, category: e.target.value } }),
+      toggleBadge:     () => this.setState({ editingProduct: { ...ep, badge: !ep.badge } }),
+      toggleComingSoon:() => this.setState({ editingProduct: { ...ep, comingSoon: !ep.comingSoon } }),
+      toggleSoldOut:   () => this.setState({ editingProduct: { ...ep, soldOut: !ep.soldOut } }),
+      toggleMostWanted:() => this.setState({ editingProduct: { ...ep, mostWanted: !ep.mostWanted } }),
+      uploadMain: e => this._upload(e, src => this.setState({ editingProduct: { ...ep, mainImg: src } })),
+      uploadAlt:  e => this._upload(e, src => this.setState({ editingProduct: { ...ep, altImg: src } })),
+      hasColorsSel: selColors.length > 0,
+      noColorsSel: selColors.length === 0,
+      variantSlots: selColors.map((c, ci) => {
+        const cObj = COLORS.find(x => x.key === c) || { label: c, hex: '#cccccc' };
+        const vr = (ep.variants && ep.variants[c]) || {};
+        const setVar = (field, src) => {
+          const cur = this.state.editingProduct;
+          const variants = { ...(cur.variants || {}) };
+          variants[c] = { ...(variants[c] || {}), [field]: src };
+          const patch = { ...cur, variants };
+          const first = (cur.colors || [])[0];
+          if (first && variants[first]) { patch.mainImg = variants[first].main || patch.mainImg; patch.altImg = variants[first].alt || patch.altImg; patch.defaultColor = first; }
+          this.setState({ editingProduct: patch });
+        };
+        return {
+          key: c, label: cObj.label, hex: cObj.hex, isDefault: ci === 0,
+          main: vr.main || '', alt: vr.alt || '', noMain: !vr.main, noAlt: !vr.alt,
+          uploadMain: e => this._upload(e, src => setVar('main', src)),
+          uploadAlt:  e => this._upload(e, src => setVar('alt', src)),
+        };
+      }),
+      save: () => {
+        const ep2 = { ...this.state.editingProduct };
+        const first = (ep2.colors || [])[0];
+        if (first && ep2.variants && ep2.variants[first]) { ep2.mainImg = ep2.variants[first].main || ep2.mainImg; ep2.altImg = ep2.variants[first].alt || ep2.altImg; }
+        ep2.defaultColor = first || ep2.defaultColor;
+        const next = this.state.products.map(p => p.id === ep2.id ? ep2 : p);
+        this.setState({ products: next, editingProduct: null });
+        this._save('bp_products', next);
+        this._syncBot(next, { stockFor: ep2.id });
+      },
+      close: () => this.setState({ editingProduct: null }),
+    } : {
+      nameUk: '', nameEn: '', price: '', category: 'tshirts', badge: false, comingSoon: false, soldOut: false, mostWanted: false,
+      mainImg: '', altImg: '', noMainImg: true, noAltImg: true,
+      categoryOptions: CATEGORIES.map(c => ({ ...c, selected: false })), colorSwatches: [], genderOptions: [], variantSlots: [], hasColorsSel: false, noColorsSel: true,
+      setNameUk: ()=>{}, setNameEn: ()=>{}, setDescUk: ()=>{}, setDescEn: ()=>{}, descUk: '', descEn: '', setPrice: ()=>{}, setCategory: ()=>{}, stockFields: [],
+      toggleBadge: ()=>{}, toggleComingSoon: ()=>{}, toggleSoldOut: ()=>{}, toggleMostWanted: ()=>{},      uploadMain: ()=>{}, uploadAlt: ()=>{}, save: ()=>{}, close: ()=>{},
+    };
+
+    /* announce */
+    const announce = s.announce.map((pair, i) => ({
+      uk: pair[0], en: pair[1], index: i + 1,
+      setUk: e => { const a = s.announce.map((p,j) => j===i ? [e.target.value,p[1]] : p); this.setState({ announce: a }); this._debSave('bp_announce', a); },
+      setEn: e => { const a = s.announce.map((p,j) => j===i ? [p[0],e.target.value] : p); this.setState({ announce: a }); this._debSave('bp_announce', a); },
+    }));
+
+    /* image slots (logos) */
+    const imgs = s.images;
+    const imageSlots = [
+      { key: 'logoHeader', label: 'Логотип (хедер)', src: imgs.logoHeader || DEFAULT_IMAGES.logoHeader },
+      { key: 'logoFooter', label: 'Логотип (футер)',  src: imgs.logoFooter || DEFAULT_IMAGES.logoFooter },
+    ].map(slot => ({
+      ...slot,
+      upload: e => this._upload(e, src => {
+        const next = { ...s.images, [slot.key]: src };
+        this.setState({ images: next });
+        this._save('bp_images', next);
+      }),
+    }));
+
+    /* catalog photo slots */
+    const CAT_SLOTS = [
+      { id: 'fg0_photo', group: 'Фото добірок', label: 'Добірка 1' },
+      { id: 'fg1_photo', group: 'Фото добірок', label: 'Добірка 2' },
+      { id: 'fg2_photo', group: 'Фото добірок', label: 'Добірка 3' },
+      { id: 'fg3_photo', group: 'Фото добірок', label: 'Добірка 4' },
+    ];
+    const catMap = s.catalog || {};
+    const catUpload = (id, src) => { const next = { ...(this.state.catalog || {}), [id]: src }; this.setState({ catalog: next }); this._save('bp_catalog', next); };
+    const catClear = (id) => { const next = { ...(this.state.catalog || {}) }; delete next[id]; this.setState({ catalog: next }); this._save('bp_catalog', next); };
+    const catGroupOrder = ['Фото добірок'];
+    const catalogGroups = catGroupOrder.map(title => ({
+      title,
+      slots: CAT_SLOTS.filter(sl => sl.group === title).map(sl => ({
+        id: sl.id, label: sl.label,
+        src: catMap[sl.id] || '', hasImg: !!catMap[sl.id], noImg: !catMap[sl.id],
+        upload: e => this._upload(e, src => catUpload(sl.id, src)),
+        clear: () => catClear(sl.id),
+      })),
+    }));
+
+    const bannerDefs = [
+      { key: 'heroImg', label: 'Головний банер (фон)', hint: 'Фото на весь екран угорі головної', fit: 'cover' },
+      { key: 'heroWordmark', label: 'Логотип на банері', hint: 'Напис поверх банера (прозорий PNG)', fit: 'contain' },
+      { key: 'bannerImg', label: 'Другий банер', hint: 'Фото секції «The Tennis Tee»', fit: 'cover' },
+      { key: 'accessoriesImg', label: 'Банер «Аксесуари»', hint: 'Фото секції аксесуарів', fit: 'cover' },
+      { key: 'newsImg', label: 'Фото «News & Drops»', hint: 'Фото секції новин та дропів', fit: 'cover' },
+    ];
+    const bannerSlots = bannerDefs.map(b => ({
+      ...b,
+      src: imgs[b.key] || DEFAULT_IMAGES[b.key],
+      upload: e => this._upload(e, src => {
+        const next = { ...s.images, [b.key]: src };
+        this.setState({ images: next });
+        this._save('bp_images', next);
+      }),
+    }));
+
+    /* product image slots */
+    const productImageSlots = s.products.flatMap(p => [
+      { label: p.nameUk + ' · основне', src: p.mainImg, pid: p.id, type: 'mainImg' },
+      { label: p.nameUk + ' · hover',   src: p.altImg,  pid: p.id, type: 'altImg' },
+    ]).map(slot => ({
+      ...slot,
+      noSrc: !slot.src,
+      upload: e => this._upload(e, src => {
+        const next = s.products.map(p => p.id === slot.pid ? { ...p, [slot.type]: src } : p);
+        this.setState({ products: next });
+        this._save('bp_products', next);
+      }),
+    }));
+
+    /* new drop */
+    const nd = s.newDrop;
+    const newDrop = {
+      ...nd,
+      visibleLabel: nd.visible ? 'Видимий ✓' : 'Прихований',
+      visibleBg: nd.visible ? '#16a34a' : '#6b7280',
+      toggleVisible: () => { const next = { ...nd, visible: !nd.visible }; this.setState({ newDrop: next }); this._save('bp_newdrop', next); },
+      setEyebrowUk: e => { const next = { ...nd, eyebrowUk: e.target.value }; this.setState({ newDrop: next }); this._debSave('bp_newdrop', next); },
+      setEyebrowEn: e => { const next = { ...nd, eyebrowEn: e.target.value }; this.setState({ newDrop: next }); this._debSave('bp_newdrop', next); },
+      setTitleUk:   e => { const next = { ...nd, titleUk: e.target.value };   this.setState({ newDrop: next }); this._debSave('bp_newdrop', next); },
+      setTitleEn:   e => { const next = { ...nd, titleEn: e.target.value };   this.setState({ newDrop: next }); this._debSave('bp_newdrop', next); },
+    };
+
+    /* lookbook */
+    const lb = s.lookbook;
+    const LB_TXT_KEYS = ['chapterOne','title','intro','capPair','capGrid','capSolo','capWideTitle','capWideSub','capTrio','joinTag','joinTitle','joinDesc'];
+    const lbSetters = {};
+    LB_TXT_KEYS.forEach(k => {
+      const cap = k[0].toUpperCase() + k.slice(1);
+      ['Uk','En'].forEach(suf => {
+        lbSetters['set' + cap + suf] = e => { const next = { ...lb, [k + suf]: e.target.value }; this.setState({ lookbook: next }); this._debSave('bp_lookbook', next); };
+      });
+    });
+    const lookbook = {
+      ...lb,
+      ...lbSetters,
+      setCollectionUk: e => { const next = { ...lb, collectionUk: e.target.value }; this.setState({ lookbook: next }); this._debSave('bp_lookbook', next); },
+      setCollectionEn: e => { const next = { ...lb, collectionEn: e.target.value }; this.setState({ lookbook: next }); this._debSave('bp_lookbook', next); },
+      setEyebrowUk:    e => { const next = { ...lb, eyebrowUk: e.target.value };    this.setState({ lookbook: next }); this._debSave('bp_lookbook', next); },
+      setEyebrowEn:    e => { const next = { ...lb, eyebrowEn: e.target.value };    this.setState({ lookbook: next }); this._debSave('bp_lookbook', next); },
+    };
+    const LB_PHOTO_IDS = ['1','2','3','4','5','6','7','8','9','10','11','12','join'];
+    const lbPhotos = lb.photos || {};
+    const lookbookPhotoSlots = LB_PHOTO_IDS.map(id => ({
+      id,
+      label: id === 'join' ? 'Фон «Приєднуйся до клубу»' : ('Фото ' + String(id).padStart(2, '0')),
+      src: lbPhotos[id] || '',
+      noSrc: !lbPhotos[id],
+      upload: e => this._upload(e, src => {
+        const next = { ...lb, photos: { ...(lb.photos || {}), [id]: src } };
+        this.setState({ lookbook: next });
+        this._save('bp_lookbook', next);
+      }),
+    }));
+
+    return {
+      uploading: !!s.uploading,
+      hasSyncError: !!s.syncError,
+      syncError: s.syncError || '',
+      showLogin: !s.adminChecking && !s.adminOk,
+      showPanel: s.adminChecking || s.adminOk,
+      loginPass: s.loginPass,
+      setLoginPass: e => this.setState({ loginPass: e.target.value }),
+      loginError: s.loginError,
+      hasLoginError: !!s.loginError,
+      adminLogin: (e) => {
+        e.preventDefault();
+        fetch('/api/admin-auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', password: s.loginPass }) })
+          .then(r => r.json().then(d => ({ ok: r.ok, d })))
+          .then(({ ok, d }) => {
+            if (!ok) { this.setState({ loginError: 'Невірний пароль' }); return; }
+            try { localStorage.setItem('bp_admin_token', d.token); } catch (err) {}
+            this.setState({ adminOk: true, loginError: '' });
+          }).catch(() => this.setState({ loginError: 'Помилка з’єднання' }));
+      },
+      navItems,
+      sectionTitle: titles[s.section] || '',
+      isProducts: s.section === 'products',
+      isImages:   s.section === 'images',
+      isAnnounce: s.section === 'announce',
+      isNewDrop:  s.section === 'newdrop',
+      isLookbook: s.section === 'lookbook',
+      isCatalog:  s.section === 'catalog',
+      isSettings: s.section === 'settings',
+      isBroadcast: s.section === 'broadcast',
+      broadcast: {
+        message: s.broadcastMessage,
+        setMessage: e => this.setState({ broadcastMessage: e.target.value }),
+        photo: s.broadcastPhoto || '',
+        hasPhoto: !!s.broadcastPhoto,
+        photoBtn: s.broadcastPhoto ? 'Замінити фото' : '+ Додати фото',
+        pickPhoto: e => this._upload(e, url => this.setState({ broadcastPhoto: url })),
+        clearPhoto: () => this.setState({ broadcastPhoto: '' }),
+        limitHint: s.broadcastPhoto
+          ? (s.broadcastMessage.length + ' / 1024 символів (ліміт підпису до фото)')
+          : (s.broadcastMessage.length + ' / 4096 символів'),
+        sending: s.broadcastSending,
+        sendLabel: s.broadcastSending ? 'Надсилаємо…' : 'Надіслати всім',
+        result: s.broadcastResult,
+        hasResult: !!s.broadcastResult,
+        countLabel: s.subscriberCount === null ? '…' : String(s.subscriberCount),
+        send: () => {
+          const text = s.broadcastMessage.trim();
+          if (!text || s.broadcastSending) return;
+          const photo = s.broadcastPhoto || '';
+          if (photo && text.length > 1024) { this.setState({ broadcastResult: 'Текст задовгий для підпису до фото — максимум 1024 символи.' }); return; }
+          if (!window.confirm('Надіслати це повідомлення всім ' + (s.subscriberCount || 0) + ' отримувачам?')) return;
+          const token = (() => { try { return localStorage.getItem('bp_admin_token') || ''; } catch (x) { return ''; } })();
+          let sent = 0, failed = 0;
+          this.setState({ broadcastSending: true, broadcastResult: 'Надсилаємо…' });
+          const step = (offset) => fetch('/api/tg-broadcast', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'send', token, text, photo, offset }),
+          }).then(r => r.json().then(data => ({ ok: r.ok, data }))).then(({ ok, data }) => {
+            if (!ok) { this.setState({ broadcastSending: false, broadcastResult: 'Помилка: ' + ((data && data.error) || 'сервер') + (sent ? ` (до цього надіслано ${sent})` : '') }); return; }
+            sent += data.sent; failed += data.failed;
+            if (data.next !== null && data.next !== undefined) {
+              this.setState({ broadcastResult: `Надіслано ${sent} з ${data.total}…` });
+              return step(data.next);
+            }
+            this.setState({
+              broadcastSending: false, broadcastMessage: '', broadcastPhoto: '',
+              broadcastResult: `✅ Надіслано ${sent}` + (failed ? `, не доставлено ${failed} (заблокували бота)` : ''),
+            });
+          }).catch(() => this.setState({ broadcastSending: false, broadcastResult: 'Помилка зʼєднання' + (sent ? ` (надіслано ${sent})` : '') }));
+          step(0);
+        },
+      },
+      products, editOpen, editHandlers,
+      announce, imageSlots, bannerSlots, productImageSlots, catalogGroups,
+      newDrop, lookbook, lookbookPhotoSlots,
+      toastOpacity: s.savedToast ? 1 : 0,
+      addProduct: () => {
+        const id = 'prod_' + Date.now();
+        const np = { id, nameUk: 'Новий товар', nameEn: 'New product', price: '2500', category: 'tshirts', gender: 'unisex', colors: [], mainImg: '', altImg: '', badge: false, comingSoon: false, soldOut: false, mostWanted: false, stock: { S: 0, M: 0, L: 0, XL: 0 } };
+        const next = [...s.products, np];
+        this.setState({ products: next, editingProduct: { ...np } });
+        this._save('bp_products', next);
+        this._syncBot(next, { stockFor: id });
+      },
+      resetAll: () => {
+        this.setState({ products: DEFAULT_PRODUCTS, announce: DEFAULT_ANNOUNCE, images: DEFAULT_IMAGES, newDrop: DEFAULT_NEW_DROP, lookbook: DEFAULT_LOOKBOOK, catalog: {} });
+        ['bp_products','bp_announce','bp_images','bp_newdrop','bp_lookbook','bp_catalog'].forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+        this._showToast();
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

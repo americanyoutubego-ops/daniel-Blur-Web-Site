@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- bp-meta -->
+<title>Довідковий центр — Blur Project®</title>
+<meta name="description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#012D6A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blur Project®">
+<meta property="og:title" content="Довідковий центр — Blur Project®">
+<meta property="og:description" content="Blur Project® — український бренд одягу. Футболки, аксесуари та нові дропи з доставкою Новою Поштою по всій Україні.">
+<meta property="og:image" content="https://blurproject-ua.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /bp-meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..800;1,400..700&family=Archivo+Expanded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@keyframes bp-scroll{to{transform:translateX(-50%)}}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+::selection{background:#012D6A;color:#fff}
+</style>
+</helmet>
+
+<div style="background:{{ theme.bg }};color:{{ theme.fg }};font-family:'Archivo',system-ui,sans-serif;line-height:1.5;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column">
+
+  <!-- announce marquee -->
+  <div style="background:{{ theme.invBg }};color:{{ theme.invFg }};height:34px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:60">
+    <div style="position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;width:max-content;animation:bp-scroll 38s linear infinite;white-space:nowrap">
+      <sc-for list="{{ marqueeStrip }}" as="m" hint-placeholder-count="8">
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center">{{ m.text }}<span style="opacity:.45;padding:0 22px">•</span></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,4vw,52px);height:62px;background:{{ theme.bg }};border-bottom:1px solid {{ theme.line }}">
+    <div style="display:flex;align-items:center;gap:32px;min-width:0">
+      <a href="Blur Project.dc.html" style="height:20px;flex:none" aria-label="Blur Project"><img src="{{ logo.header }}" alt="Blur Project" style="height:100%;width:auto;display:block"></a>
+      <a href="Blur Project.dc.html" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600" style-hover="opacity:.55">{{ t.shop }}</a>
+      <a href="Каталог.dc.html" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600" style-hover="opacity:.55">{{ t.catalog }}</a>
+    </div>
+    <div style="display:flex;gap:18px;align-items:center;flex:none">
+      <div style="display:inline-flex;border:1px solid {{ theme.line }};border-radius:999px;padding:2px;position:relative;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">
+        <span style="position:absolute;top:2px;bottom:2px;width:calc(50% - 2px);border-radius:999px;background:{{ theme.fg }};z-index:1;transition:transform .45s ease;transform:{{ langThumb }}"></span>
+        <button onClick="{{ setLangUk }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.uk }};background:none;border:none;cursor:pointer;font:inherit">УКР</button>
+        <button onClick="{{ setLangEn }}" style="padding:5px 10px;border-radius:999px;position:relative;z-index:2;color:{{ langBtnColor.en }};background:none;border:none;cursor:pointer;font:inherit">ENG</button>
+      </div>
+      <a href="Профіль.dc.html" aria-label="Account" style="display:flex;align-items:center;color:inherit" style-hover="opacity:.55"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20c1.4-3.6 4.4-5.4 7.5-5.4S18.1 16.4 19.5 20"></path></svg></a>
+    </div>
+  </header>
+
+  <!-- title -->
+  <section style="padding:clamp(28px,4vw,52px) clamp(16px,4vw,52px) clamp(16px,2vw,24px)">
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:{{ theme.muted }};margin-bottom:10px">Blur Project®</div>
+      <h1 style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;font-size:clamp(34px,6vw,68px);margin:0">{{ t.title }}</h1>
+    </div>
+  </section>
+
+  <!-- accordion -->
+  <main style="flex:1;padding:0 clamp(16px,4vw,52px) clamp(40px,6vw,80px)">
+    <div style="max-width:1100px;margin:0 auto;border-top:1px solid {{ theme.line }}">
+      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="9">
+        <div id="{{ sec.id }}" style="border-bottom:1px solid {{ theme.line }};scroll-margin-top:110px">
+          <button onClick="{{ sec.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(18px,2.2vw,26px) 4px;background:none;border:none;color:inherit;cursor:pointer;font:inherit;text-align:left">
+            <span style="font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:700;font-size:clamp(16px,1.7vw,22px);letter-spacing:-.01em">{{ sec.title }}</span>
+            <span style="font-size:22px;line-height:1;transition:transform .25s ease;transform:{{ sec.rotate }};opacity:.55;flex:none">+</span>
+          </button>
+          <sc-if value="{{ sec.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 4px clamp(22px,2.6vw,32px);max-width:70ch;font-size:14.5px;line-height:1.75;color:{{ theme.muted }};white-space:pre-line">{{ sec.body }}</div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer style="border-top:1px solid {{ theme.line }};padding:clamp(48px,6vw,72px) clamp(16px,4vw,52px) 0">
+    <div style="max-width:1600px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px">
+      <div style="grid-column:span 2">
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">{{ t.stayInLoop }}</h4>
+        <a href="https://t.me/blurproject_bot?start=subscribe" target="_blank" rel="noopener" style="display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:13px 22px;background:{{ theme.fg }};color:{{ theme.bg }};font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-decoration:none;max-width:340px;box-sizing:border-box" style-hover="opacity:.85"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4Z"/></svg>{{ t.tgSubscribe }}</a>
+        <div style="font-size:12px;color:{{ theme.muted }};margin-top:10px;max-width:340px">{{ t.tgSubscribeNote }}</div>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">Brand</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#members" style="font-size:13px" style-hover="opacity:.6">BP Members</a></li>
+          <li><a href="Інформація.dc.html#members" style="font-size:13px" style-hover="opacity:.6">Blur News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">Support</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#returns" style="font-size:13px" style-hover="opacity:.6">{{ t.returns }}</a></li>
+          <li><a href="Інформація.dc.html#ordertracking" style="font-size:13px" style-hover="opacity:.6">{{ t.orderTracking }}</a></li>
+          <li><a href="Інформація.dc.html#faq" style="font-size:13px" style-hover="opacity:.6">FAQ</a></li>
+          <li><a href="Інформація.dc.html#contact" style="font-size:13px" style-hover="opacity:.6">{{ t.contact }}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;font-weight:700">{{ t.boringStuff }}</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0">
+          <li><a href="Інформація.dc.html#legal" style="font-size:13px" style-hover="opacity:.6">{{ t.legalNotice }}</a></li>
+          <li><a href="Інформація.dc.html#privacy" style="font-size:13px" style-hover="opacity:.6">{{ t.privacyPolicy }}</a></li>
+          <li><a href="Інформація.dc.html#terms" style="font-size:13px" style-hover="opacity:.6">{{ t.terms }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="max-width:1600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:34px 0;margin-top:20px">
+      <div style="display:flex;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap">
+        <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700">{{ t.countryLang }}</span>
+        <span>UA</span><span style="opacity:.4">|</span><span>₴ UAH</span><span style="opacity:.4">|</span>
+        <button onClick="{{ toggleLang }}" style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;border:1px solid {{ theme.line }};padding:6px 12px;border-radius:999px;background:none;color:inherit;cursor:pointer">{{ t.langLabel }} ▾</button>
+      </div>
+      <div style="display:flex;gap:12px">
+        <a href="#" aria-label="Instagram" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2m0 1.98c-3.14 0-3.51.01-4.75.07-.9.04-1.38.19-1.7.32-.43.16-.73.36-1.05.68-.32.32-.52.62-.68 1.05-.13.32-.28.8-.32 1.7-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.04.9.19 1.38.32 1.7.16.43.36.73.68 1.05.32.32.62.52 1.05.68.32.13.8.28 1.7.32 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c.9-.04 1.38-.19 1.7-.32.43-.16.73-.36 1.05-.68.32-.32.52-.62.68-1.05.13-.32.28-.8.32-1.7.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.04-.9-.19-1.38-.32-1.7-.16-.43-.36-.73-.68-1.05-.32-.32-.62-.52-1.05-.68-.32-.13-.8-.28-1.7-.32-1.24-.06-1.61-.07-4.75-.07m0 3.37a4.45 4.45 0 110 8.9 4.45 4.45 0 010-8.9m0 7.35a2.9 2.9 0 100-5.8 2.9 2.9 0 000 5.8m5.66-7.55a1.04 1.04 0 11-2.08 0 1.04 1.04 0 012.08 0"></path></svg></a>
+        <a href="#" aria-label="TikTok" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.1v12.4a2.42 2.42 0 11-2.42-2.42c.25 0 .49.04.72.11V9.9a5.6 5.6 0 00-.72-.05 5.52 5.52 0 105.52 5.52V9.01a7.35 7.35 0 004.27 1.37V7.28a4.28 4.28 0 01-3.21-1.46z"></path></svg></a>
+        <a href="#" aria-label="Spotify" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20m4.59 14.44a.62.62 0 01-.86.21c-2.35-1.44-5.3-1.76-8.79-.97a.62.62 0 11-.28-1.22c3.82-.87 7.09-.5 9.72 1.11.3.18.39.57.21.87m1.23-2.73a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.5c3.63-1.09 8.15-.56 11.24 1.34.37.22.48.7.25 1.07m.1-2.85c-3.23-1.92-8.56-2.1-11.64-1.16a.94.94 0 11-.54-1.8c3.54-1.07 9.42-.87 13.14 1.34a.94.94 0 01-.96 1.62"></path></svg></a>
+        <a href="#" aria-label="YouTube" style="width:30px;height:30px;border:1px solid {{ theme.line }};border-radius:50%;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="M23 12s0-3.2-.41-4.74a2.4 2.4 0 00-1.69-1.7C19.36 5.15 12 5.15 12 5.15s-7.36 0-8.9.41a2.4 2.4 0 00-1.69 1.7C1 8.8 1 12 1 12s0 3.2.41 4.74c.23.85.89 1.47 1.69 1.7 1.54.41 8.9.41 8.9.41s7.36 0 8.9-.41a2.4 2.4 0 001.69-1.7C23 15.2 23 12 23 12M9.75 15.02V8.98L15.5 12l-5.75 3.02z"></path></svg></a>
+      </div>
+    </div>
+    <div style="padding:0 0 8px;line-height:0"><img src="{{ logo.footer }}" alt="blurproject" style="width:100%;display:block"></div>
+    <div style="max-width:1600px;margin:0 auto;padding:22px 0;border-top:1px solid {{ theme.line }};display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ theme.muted }}">
+      <span>© 2026 Blur Project®. All rights reserved.</span>
+      <img src="assets/signature-navy.png" alt="yours" style="height:36px;width:auto;flex:none;display:block">
+      <div style="display:flex;gap:7px">
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">VISA</span>
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">MASTERCARD</span>
+        <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">APPLE PAY</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TEXT = {
+  tgSubscribe: ['Підписатись у Telegram', 'Subscribe on Telegram'],
+  tgSubscribeNote: ['Новини про дропи приходитимуть у бот @blurproject_bot', 'Drop news arrives via @blurproject_bot'],
+  stayInLoop: ["Будь на зв'язку", 'Stay in the loop'],
+  subscribeOffer: ['Підпишись на розсилку й отримай −10%', 'Sign up to our emails and get 10% off'],
+  subscribeBtn: ['Підписатись', 'Subscribe'],
+  selectPrefs: ['Обери вподобання:', 'Select your preferences:'],
+  consent: ['Я погоджуюсь отримувати контент від Blur Project електронною поштою та прийняв(-ла)', 'I agree to receive content from Blur Project via email and have read and accept the'],
+  privacyPolicy: ['Політику приватності', 'Privacy Policy'],
+  careers: ["Кар'єра", 'Careers'],
+  returns: ['Повернення', 'Returns'],
+  orderTracking: ['Відстеження замовлення', 'Order Tracking'],
+  contact: ['Контакти', 'Contact'],
+  boringStuff: ['Формальності', 'Boring stuff'],
+  legalNotice: ['Правова інформація', 'Legal Notice'],
+  terms: ['Умови використання', 'Terms and Conditions'],
+  countryLang: ['Країна та мова', 'Country & Language'],
+  title: ['Довідковий центр', 'Help Center'],
+  shop: ['Магазин', 'Shop'],
+  catalog: ['Каталог', 'Catalog'],
+  backHome: ['На головну', 'Back home'],
+};
+
+const ANNOUNCE = [
+  ['Безкоштовна доставка від ₴2500 по Україні', 'Free shipping on orders over ₴2500'],
+  ['Tennis Club — SS26 у продажу', 'Tennis Club — SS26 out now'],
+  ['Blur Project® — зроблено в Україні', 'Blur Project® — made in Ukraine'],
+];
+
+const THEME = { bg: '#ffffff', fg: '#012D6A', line: 'rgba(1,45,106,.14)', muted: 'rgba(1,45,106,.62)', invBg: '#012D6A', invFg: '#ffffff' };
+
+const SECTIONS = [
+  { id: 'shipping', uk: "Доставка", en: "Shipping",
+    bodyUk: "Доставляємо по Україні Новою Поштою (у відділення або курʼєром) та Укрпоштою. Замовлення відправляємо протягом 1–3 робочих днів після оплати. Безкоштовна доставка при замовленні від ₴2500.\n\nДоставка за кордон можлива. Вкажіть країну та адресу в полі «Коментар до замовлення», і ми звʼяжемося з вами, щоб погодити вартість і строки.\n\nПісля відправлення номер ТТН зʼявиться у вашому профілі.",
+    bodyEn: "We ship across Ukraine via Nova Poshta (branch or courier) and Ukrposhta. Orders ship within 1–3 business days after payment. Free shipping on orders over ₴2500.\n\nInternational delivery is available. Add your country and address in the “Order comment” field and we will contact you to agree the cost and timing.\n\nOnce shipped, the tracking number appears in your profile." },
+  { id: 'returns', uk: "Повернення та обмін", en: "Returns & Exchanges",
+    bodyUk: "Одяг належної якості можна повернути або обміняти протягом 14 днів з моменту отримання, якщо він не був у використанні, збережено товарний вигляд і бирки.\n\nЮвелірні вироби зі срібла належної якості поверненню та обміну не підлягають (Постанова КМУ №172). Якщо виріб має виробничий брак, ми замінимо його або повернемо кошти.\n\nЩоб оформити повернення, напишіть на danielblurofficial@gmail.com або в Telegram @danielblursupport і вкажіть номер замовлення. Кошти повертаємо на картку, з якої була оплата, протягом 7 днів після отримання товару. Вартість зворотної доставки сплачує покупець, крім випадків браку.",
+    bodyEn: "Clothing in proper condition can be returned or exchanged within 14 days of delivery if it is unworn, with tags and original appearance intact.\n\nSilver jewellery of proper quality cannot be returned or exchanged under Ukrainian law. If an item has a manufacturing defect, we will replace it or refund you.\n\nTo start a return, email danielblurofficial@gmail.com or message @danielblursupport on Telegram with your order number. Refunds go back to the paying card within 7 days of us receiving the item. Return shipping is paid by the buyer unless the item is defective." },
+  { id: 'ordertracking', uk: "Відстеження замовлення", en: "Order Tracking",
+    bodyUk: "Статус замовлення (в обробці, відправлено, доставлено) і номер ТТН видно у вашому профілі на сайті.\n\nЯкщо трек не оновлюється понад 3 дні, напишіть нам, і ми перевіримо.",
+    bodyEn: "Your order status (processing, shipped, delivered) and tracking number are shown in your profile.\n\nIf tracking has not updated for more than 3 days, contact us and we will check." },
+  { id: 'faq', uk: "Часті запитання", en: "FAQ",
+    bodyUk: "Як підібрати розмір? Дивіться розмірну сітку на сторінці товару. Крій оверсайз.\n\nЯкі способи оплати? Картка онлайн, Apple Pay і Google Pay через Monobank. Оплата відбувається одразу при оформленні замовлення. Накладеного платежу немає.\n\nЧи можна змінити замовлення? Так, протягом 1 години після оформлення. Напишіть нам.\n\nЧи доставляєте за кордон? Так. Вкажіть країну й адресу в коментарі до замовлення.",
+    bodyEn: "How do I pick a size? See the size guide on the product page. The fit is oversized.\n\nWhat payment methods? Card online, Apple Pay and Google Pay via Monobank. Payment is taken when you place the order. Cash on delivery is not available.\n\nCan I change my order? Yes, within 1 hour of placing it. Message us.\n\nDo you ship internationally? Yes. Add your country and address in the order comment." },
+  { id: 'contact', uk: "Контакти", en: "Contact",
+    bodyUk: "Пошта: danielblurofficial@gmail.com\nTelegram: @danielblursupport\nГрафік підтримки: щодня, 10:00–20:00",
+    bodyEn: "Email: danielblurofficial@gmail.com\nTelegram: @danielblursupport\nSupport hours: daily, 10:00–20:00" },
+  { id: 'legal', uk: "Реквізити та правова інформація", en: "Legal Notice",
+    bodyUk: "Продавець: ФОП Горєвой Данііл Андрійович\nІПН: 3772107996\nIBAN: UA553220010000026003380000186\nПлатник єдиного податку 3 групи, без ПДВ.\n\nКонтакти: danielblurofficial@gmail.com, Telegram @danielblursupport\n\nBlur Project® — торгова марка. Усі матеріали сайту (зображення, тексти, логотипи) захищені авторським правом і не можуть використовуватись без дозволу.",
+    bodyEn: "Seller: FOP Horievoi Daniil Andriiovych (sole proprietor, Ukraine)\nTax ID: 3772107996\nIBAN: UA553220010000026003380000186\nSingle tax payer, group 3, not a VAT payer.\n\nContact: danielblurofficial@gmail.com, Telegram @danielblursupport\n\nBlur Project® is a trademark. All site materials (images, texts, logos) are protected by copyright and may not be used without permission." },
+  { id: 'privacy', uk: "Політика конфіденційності", en: "Privacy Policy",
+    bodyUk: "Оформлюючи замовлення, ви погоджуєтесь на обробку персональних даних відповідно до Закону України «Про захист персональних даних».\n\nЯкі дані ми збираємо: ПІБ, номер телефону, email, місто та адресу або відділення доставки, коментар до замовлення.\n\nНавіщо: щоб оформити, відправити й супроводжувати замовлення, а також звʼязатися з вами щодо нього. Розсилку новин ви отримуєте, лише якщо самі підписалися.\n\nКому передаємо: тільки службам доставки (Нова Пошта, Укрпошта) і платіжному сервісу Monobank, і лише в обсязі, потрібному для виконання замовлення. Дані платіжних карток ми не бачимо й не зберігаємо.\n\nВи можете попросити переглянути, змінити або видалити свої дані, написавши на danielblurofficial@gmail.com.\n\nВласник даних: ФОП Горєвой Данііл Андрійович.",
+    bodyEn: "By placing an order you consent to the processing of your personal data under the Law of Ukraine “On Personal Data Protection”.\n\nWhat we collect: full name, phone number, email, city and delivery address or branch, and your order comment.\n\nWhy: to process, ship and support your order and to contact you about it. You receive newsletters only if you subscribe yourself.\n\nWho we share it with: only delivery services (Nova Poshta, Ukrposhta) and the Monobank payment service, and only as much as the order requires. We never see or store card details.\n\nYou can ask us to view, change or delete your data at danielblurofficial@gmail.com.\n\nData controller: FOP Horievoi Daniil Andriiovych." },
+  { id: 'terms', uk: "Публічна оферта", en: "Terms of Sale",
+    bodyUk: "Цей документ є публічною офертою ФОП Горєвой Данііл Андрійович (далі — Продавець) щодо продажу товарів через сайт Blur Project. Оформлення й оплата замовлення означає повне прийняття цих умов.\n\n1. Предмет. Продавець передає у власність Покупця товари, обрані на сайті, а Покупець оплачує й отримує їх.\n\n2. Ціни. Ціни вказані в гривнях, без ПДВ. Ціна фіксується на момент оформлення замовлення.\n\n3. Оплата. Оплата 100% при оформленні замовлення карткою, Apple Pay або Google Pay через Monobank на рахунок ФОП. Накладений платіж не передбачено. Замовлення вважається прийнятим після підтвердження оплати.\n\n4. Доставка. Відправка протягом 1–3 робочих днів після оплати службою, яку обрав Покупець. Ризик пошкодження переходить до Покупця з моменту отримання товару. Строки доставки за кордон погоджуються окремо.\n\n5. Повернення. Повернення та обмін здійснюються згідно із Законом України «Про захист прав споживачів» і розділом «Повернення та обмін».\n\n6. Персональні дані обробляються згідно з Політикою конфіденційності.\n\n7. Контакти Продавця: danielblurofficial@gmail.com, Telegram @danielblursupport, щодня 10:00–20:00.",
+    bodyEn: "This document is a public offer by FOP Horievoi Daniil Andriiovych (the Seller) for the sale of goods via the Blur Project website. Placing and paying for an order means full acceptance of these terms.\n\n1. Subject. The Seller transfers ownership of the goods selected on the site to the Buyer, who pays for and receives them.\n\n2. Prices. Prices are in UAH and exclude VAT. The price is fixed when the order is placed.\n\n3. Payment. 100% prepayment at checkout by card, Apple Pay or Google Pay via Monobank to the Seller’s account. Cash on delivery is not available. An order is accepted once payment is confirmed.\n\n4. Delivery. Dispatch within 1–3 business days after payment by the carrier the Buyer chose. Risk passes to the Buyer on receipt. International delivery terms are agreed separately.\n\n5. Returns. Returns and exchanges follow the Law of Ukraine “On Consumer Rights Protection” and the Returns & Exchanges section.\n\n6. Personal data is processed under the Privacy Policy.\n\n7. Seller contacts: danielblurofficial@gmail.com, Telegram @danielblursupport, daily 10:00–20:00." },
+];
+
+class Component extends DCLogic {
+  state = { lang: (function(){ try { return localStorage.getItem('bp_lang') || 'en'; } catch (e) { return 'en'; } })(), newsletterValue: '', openSection: 'shipping', storeAnnounce: null, storeImages: null };
+
+  _pullSite() {
+    try {
+      const cached = sessionStorage.getItem('bp_site_ts');
+      if (cached && Date.now() - Number(cached) < 60000) return;
+    } catch (e) {}
+    fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'getSite' }) })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.data) return;
+        const keys = Object.keys(d.data);
+        keys.forEach(k => { try { localStorage.setItem(k, JSON.stringify(d.data[k])); } catch (e) {} });
+        try { sessionStorage.setItem('bp_site_ts', String(Date.now())); } catch (e) {}
+        if (keys.length && this._loadStore) this._loadStore();
+      }).catch(() => {});
+  }
+
+  componentDidMount() {
+    this._pullSite();
+    this._loadStore();
+    this._onStorage = () => this._loadStore();
+    window.addEventListener('storage', this._onStorage);
+    this._openFromHash();
+    this._onHash = () => this._openFromHash();
+    window.addEventListener('hashchange', this._onHash);
+  }
+  componentWillUnmount() {
+    if (this._onStorage) window.removeEventListener('storage', this._onStorage);
+    if (this._onHash) window.removeEventListener('hashchange', this._onHash);
+  }
+  _openFromHash() {
+    let h = '';
+    try { h = (location.hash || '').replace('#', ''); } catch (e) {}
+    if (h && SECTIONS.some(s => s.id === h)) this.setState({ openSection: h });
+  }
+  _loadStore() {
+    try {
+      const a = localStorage.getItem('bp_announce');
+      const img = localStorage.getItem('bp_images');
+      this.setState({ storeAnnounce: a ? JSON.parse(a) : null, storeImages: img ? JSON.parse(img) : null });
+    } catch (e) {}
+  }
+  L(k) { const p = TEXT[k]; return p ? (this.state.lang === 'uk' ? p[0] : p[1]) : ''; }
+
+  renderVals() {
+    const s = this.state;
+    const theme = THEME;
+    const t = {}; Object.keys(TEXT).forEach(k => { t[k] = this.L(k); });
+    t.langLabel = s.lang === 'uk' ? 'Українська' : 'English';
+
+    const annT = (s.storeAnnounce || ANNOUNCE).map(p => s.lang === 'uk' ? p[0] : p[1]);
+    const loop = []; for (let i = 0; i < 8; i++) loop.push(annT[i % annT.length]);
+    const marqueeStrip = [...loop, ...loop].map((text, i) => ({ id: i, text }));
+
+    const sections = SECTIONS.map(sec => {
+      const open = s.openSection === sec.id;
+      return {
+        id: sec.id,
+        title: s.lang === 'uk' ? sec.uk : sec.en,
+        body: s.lang === 'uk' ? sec.bodyUk : sec.bodyEn,
+        open, rotate: open ? 'rotate(45deg)' : 'rotate(0deg)',
+        toggle: () => this.setState({ openSection: open ? null : sec.id }),
+      };
+    });
+
+    return {
+      theme, t, marqueeStrip, sections,
+      newsletterValue: s.newsletterValue,
+      setNewsletterValue: (e) => this.setState({ newsletterValue: e.target.value }),
+      submitNewsletter: (e) => { e.preventDefault(); this.setState({ newsletterValue: this.state.lang === 'uk' ? 'Дякуємо ✓' : 'Thanks ✓' }); },
+      toggleLang: () => this.setState(st => { const nl = st.lang === 'uk' ? 'en' : 'uk'; try { localStorage.setItem('bp_lang', nl); } catch (e) {} return { lang: nl }; }),
+      logo: { header: (s.storeImages && s.storeImages.logoHeader) || 'assets/img2.png', footer: (s.storeImages && s.storeImages.logoFooter) || 'assets/img14.png' },
+      langThumb: s.lang === 'uk' ? 'translateX(0)' : 'translateX(100%)',
+      langBtnColor: { uk: s.lang === 'uk' ? theme.invFg : theme.muted, en: s.lang === 'en' ? theme.invFg : theme.muted },
+      setLangUk: () => { try { localStorage.setItem('bp_lang', 'uk'); } catch (e) {} this.setState({ lang: 'uk' }); },
+      setLangEn: () => { try { localStorage.setItem('bp_lang', 'en'); } catch (e) {} this.setState({ lang: 'en' }); },
+    };
+  }
+}
+</script>
+</body>
+</html>
