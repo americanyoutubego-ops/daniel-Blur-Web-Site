@@ -253,7 +253,6 @@ a{color:inherit;text-decoration:none}
     <div style="padding:0 0 8px;line-height:0"><img src="{{ logo.footer }}" alt="blurproject" style="width:100%;display:block"></div>
     <div style="max-width:1600px;margin:0 auto;padding:22px 0;border-top:1px solid {{ theme.line }};display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ theme.muted }}">
       <span>© 2026 Blur Project®. All rights reserved.</span>
-      <img src="assets/signature-navy.png" alt="yours" style="height:36px;width:auto;flex:none;display:block">
       <div style="display:flex;gap:7px">
         <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">VISA</span>
         <span style="border:1px solid {{ theme.line }};padding:3px 7px;font-size:9px;font-weight:700">MASTERCARD</span>
@@ -519,7 +518,8 @@ class Component extends DCLogic {
     }));
 
     const av = (activeColor && variants[activeColor]) || null;
-    const imgList = av ? [av.main, av.alt].filter(Boolean) : (prod ? [prod.mainImg, prod.altImg].filter(Boolean) : []);
+    const _hb = prod && /^hoodie-tennis-(navy|black|white)$/.test(prod.id) ? 'assets/products/hoodie-' + prod.id.slice(14) + '-back.png' : '';
+    const imgList = av ? [av.main, av.alt].filter(Boolean) : (prod ? Array.from(new Set([prod.mainImg, prod.altImg, _hb, ...(Array.isArray(prod.gallery) ? prod.gallery : [])].filter(Boolean))) : []);
     const activeIdx = Math.min(s.activeImg, Math.max(0, imgList.length - 1));
     const activeImg = imgList[activeIdx] || '';
     const hasImg = !!activeImg;
